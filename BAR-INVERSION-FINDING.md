@@ -33,3 +33,17 @@ domain, rather than keying only on shared < 10 GiB. Machines with small RAM
 countless laptops) currently get exactly the worst placement. Cheap fix:
 `shared_is_small()` should additionally require `card_budget > shared_budget`
 (or simply be disabled when card budget < shared budget).
+
+## boot-3 outcome (final)
+
+Survived ~9 minutes of world streaming (vs 8-10 for defaults) with card memory
+plateaued at 2287/3403 MB — the VRAM death was avoided. But the pressure moved
+domains: death came as `a host command list did not close (0x8007000E)` —
+system/shared memory exhaustion instead, no device reset at all.
+
+Conclusion: on a host where BOTH domains are tiny (4 GB shared + 2 GB card),
+placement knobs redistribute pressure but cannot create headroom. The finding
+stands for machines with asymmetric memory (small RAM + big card or the
+reverse); for uniformly weak hardware the floor is fundamental. The heuristic
+fix recommendation (compare budgets, don't assume shared is scarcer) remains
+valid upstream — boot-1/2's device removals were avoidable deaths.
