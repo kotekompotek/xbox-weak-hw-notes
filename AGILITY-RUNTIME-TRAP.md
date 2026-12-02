@@ -68,3 +68,27 @@ under investigation.
    floor for heap-indexed translation architectures; Windows 10 machines
    need the redistributable runtime engaged for real, verified in the log,
    not assumed from a dll sitting beside the exe.
+
+## Post-fix measurements (boot-24/25, same evening)
+
+The Agility device reports **shader model 6.8 (0x68) on a GTX 1050 Pascal** —
+the driver implements everything the runtime asks; the inbox runtime was the
+entire ceiling. Verified in-process: `host shader model (hex) model=104`.
+
+Fresh pipeline creation went from zero to hundreds (made=593 within minutes,
+plus cache loads across boots). Yet a residual class survives: 96 compute +
+147 vertex/pixel descriptions refused with E_INVALIDARG on an SM 6.8 device.
+These are NOT shader-model failures and NOT mesh hardware (mesh pipelines
+fail on their own path — Pascal has no mesh shader support at all, which is
+a hard hardware absence no runtime can fix).
+
+The residual cross-validation failure is now the open problem: the shader's
+PSV0 resource declarations vs the root signature's coverage is the remaining
+suspect. Vice-Tay-lineage builds show far fewer of these on the same title
+and hardware class (~27 vertex/pixel refusals a frame), so the gap is in the
+translator's emission, not the device.
+
+Also observed: two simultaneous translation instances sharing one GPU can
+TDR it — `host GPU device removed after a submission of 25 lists`. Heavy
+SM 6.6 pipeline compilation plus gameplay on a 2 GB card is fragile; run
+one instance.
