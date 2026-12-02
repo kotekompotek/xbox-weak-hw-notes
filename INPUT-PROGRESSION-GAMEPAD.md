@@ -1,0 +1,50 @@
+# Input progression: the keyboard is a stand-in gamepad, and the game answers it
+
+Measured on a GTX 1050 / 8 GB PC, victory lineage boot-28 (2026-12-02).
+
+## The trap
+
+GTA VI's first interactive screen is not a keyboard menu. It is the Xbox
+**account picker**: dark screen, bottom-right prompt
+`ВЫБОР УЧЕТНОЙ ЗАПИСИ (Y)  PLAYER (A)` — gamepad buttons, not keys. Pressing
+Enter on the keyboard *seems* to do nothing, and the dark screen with its 14
+draws/frame looks exactly like a hang or a shader-starvation deadlock. Both
+guesses are wrong: the game is simply waiting for a gamepad `A`.
+
+## What carries input
+
+`victory-hle`'s `gameinput.dll` module exposes host XInput pads on slots 0-3;
+while none is connected, **the keyboard drives one stand-in gamepad**
+(`FALLBACK_BUTTONS`): Enter=A, Backspace=B, X=X, Y=Y, arrows=dpad,
+Q/E=bumpers, Tab=View, Esc=Menu, WASD=left stick, IJKL=right stick,
+Z/C=triggers. The emulation reads `GetAsyncKeyState`, so injected
+`keybd_event` input works without window focus — but a press must span at
+least one frame (the game polls per frame; at 17-28 fps hold a key 0.5 s+,
+do not tap).
+
+## Evidence of progression
+
+- Account picker: 14 draws/frame, dark blue, only the button prompt renders.
+- After held Enter (A) and Y: draws drop to 4/frame and the screen becomes
+  the full-color Vice City loading artwork — the travel-poster mural renders
+  completely (flamingos, statues, foliage), 17 fps at 59 ms/frame on the
+  GTX 1050.
+- The menu's missing list items are not a hang: UI text/list rendering is
+  partial because some graphics pipelines refuse to build on this GPU (see
+  SM66-PIPELINE-REFUSALS), but the splash/prompt path uses shaders that do
+  build — which is why prompts render while list rows do not.
+
+## Practical script
+
+```python
+import ctypes, time
+u32 = ctypes.windll.user32
+def hold(vk, secs=1.2):
+    u32.keybd_event(vk, 0, 0, 0); time.sleep(secs)
+    u32.keybd_event(vk, 0, 2, 0)
+hold(0x0D)   # Enter = gamepad A
+hold(ord('Y'))
+```
+
+Do not bother with `SetForegroundWindow` or window messages: input is global
+async-key state. Do not tap keys faster than a frame.
