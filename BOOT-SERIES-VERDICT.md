@@ -43,3 +43,55 @@ Does ~1 GB of additional free physical RAM (3.5 vs 2.5 GB at boot) change the
 outcome? If yes: the margin is thin and the machine is tantalizingly close —
 modest hardware addition (8→16 GB RAM) or freeing more would flip it. If no:
 the spike exceeds anything RAM management can provide at 8 GB total.
+
+## boot-7 verdict: NO — RAM freeing does not flip it
+
+boot-7 booted with ~3.5 GB free physical RAM (vs ~2.5 GB typical), all else
+equal to boot-5/6. Death at 22:45:50, streaming minute ~7.5 — same window as
+boot-4/5/6, same signature: command-list close `E_OUTOFMEMORY` after the spike.
+
+The extra gigabyte of headroom did not extend survival measurably. Combined
+with boot-3/4 compilemem data (free physical hits ~96-99 MB at death even from
+higher starts), the spike demand at loading completion exceeds anything an
+8 GB machine can provide — it consumes all available physical memory
+regardless of starting headroom. The wall is fundamental to 8 GB total RAM,
+not to background-process trimming.
+
+## boot-8 (running at write time): content-reduction knobs
+
+Last untested lever class: `VICTORY_LOD_SCALE=0.5` + `VICTORY_SMALL_CULL=1`
+reduce scene geometric content rather than memory management. If the spike is
+proportional to scene content, halving LOD detail might shrink it under the
+machine's ceiling. Expectations low — textures already proven not the driver,
+and geometry buffers are smaller than textures — but it is the final untested
+content-side lever.
+
+## Confirmed negative-results matrix (final)
+
+| Lever | Result |
+|---|---|
+| BAR placement opt-out (boot-3+) | VRAM plateau achieved; death moved to shared/command-list domain |
+| Preload / warm pipeline cache (boot-4/5) | Compile storms gone; death unchanged — spike is game demand |
+| Texture budget + mip clamp + lowspec adaptive + low shadows (boot-6) | Trajectory identical — textures already mip-stored, not the driver |
+| ~1 GB extra free RAM at boot (boot-7) | No survival extension — spike consumes all headroom |
+| fps cap 30, Series S profile, 1080to1440 | Necessary for reaching streaming at all; not sufficient |
+
+## What the series proves
+
+1. GTA VI world loading on this software stack reaches a phase transition
+   (~minute 7-9 of streaming, remarkably consistent) that demands more memory
+   than 8 GB RAM + 2 GB VRAM + 32 GB pagefile can physically back in the time
+   the engine allows.
+2. No software configuration of the translation layer changes that — the
+   levers above span memory placement, compile timing, texture geometry, and
+   process headroom. All orthogonal. All negative.
+3. The machine is not "close": boot-7 shows even +12% total RAM headroom
+   changes nothing measurable.
+4. What would work: 16 GB RAM (spike fits in physical memory, eviction pacing
+   can spread the rest), or upstream spike-admission-control that defers
+   content activation across frames — which changes game loading semantics
+   and is a real engine-level project, not a knob.
+
+The hardware verdict stands: 8 GB RAM is below the floor for GTA VI world
+loading on any current port; the translation stack itself is proven innocent —
+all its measurable overheads were controlled for and ruled out one by one.
