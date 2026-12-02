@@ -55,3 +55,24 @@ borderless full screen. Building it is the next step for this machine.
   hardware) may lean on them less; measure.
 - `vice-tay preload` ahead of gameplay: shader translation once, offline,
   instead of in-game compile stalls on a 4-core CPU.
+
+## Evening addendum: how far the Series X boot actually got
+
+vt-boot1 (the same evening, ~40 minutes of runtime): the entire first-run
+wizard cleared by injected input — account picker, navigation-type,
+brightness calibration, warnings, privacy/terms checkboxes — and the game
+continued into **its opening credits** (the neon "Director of Development
+PHIL HOOKER" card rendering correctly, GPU 72% busy). Screenshots in
+`screenshots/`.
+
+The binding constraint is memory, exactly as `vice-tay config` predicts:
+commit climbed past 13 GB with only hundreds of MB of RAM free, frame times
+stretched to 20-35 seconds while the world streams and shaders compile in
+process, VRAM sat over budget at 3.5/3.3 GiB. Notably the stall is a
+**compile storm**, not refusals: `draws dropped for pipelines not made yet
+frame=159337 draws=551 pipelines=313` — the world asked for hundreds of
+pipelines at once and they were still compiling. `vice-tay preload` (offline
+translation of every shader ahead of the run) is the designed answer and is
+the first thing to run before any further gameplay attempt. Mesh shaders:
+exactly one pipeline refused for lack of mesh tier across the whole boot —
+Pascal's missing mesh tier is not the wall it was feared to be.
