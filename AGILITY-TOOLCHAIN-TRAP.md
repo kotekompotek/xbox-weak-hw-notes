@@ -69,3 +69,25 @@ the inbox runtime would refuse (test suite went from 88 environment-skips to
   Pascal and pre-Xe Intel cannot execute mesh shader pipelines at all.
 - 64-bit atomics on typed/heap resources (`SFI0` bits) are feature support, not
   validation level — check `CheckFeatureSupport` and refuse cleanly.
+
+
+## Operational addendum: the build-time staging trap
+
+The opt-in mechanism evaluates at *build time*: the build script emits the
+`/EXPORT` linker arguments only if `D3D12/D3D12Core.dll` already sits in the
+target profile directory **when the build script runs**. `cargo clean` wipes
+that directory — so after every clean, copy the runtime in *before* the first
+build or the binary silently loses the exports again. Symptoms of the loss:
+the startup warning "is present, but this executable has no
+D3D12SDKVersion/D3D12SDKPath Agility opt-in exports" and a boot-log full of
+"device/runtime does not support the translated shader model ... required=6.6".
+
+Keep a canonical copy of the redistributable outside `target/` and re-stage
+mechanically:
+
+```sh
+cp /path/to/keep/D3D12Core.dll target/<triple>/<profile>/D3D12/
+touch apps/*/src/main.rs   # force the app crate (and its build script) to re-run
+cargo build ...
+# look for: "opting the host D3D12 runtime into Agility SDK <version>"
+```
