@@ -23,3 +23,4 @@ Techniques and pitfalls found while bringing a modern console title down to an
 - [Capturing the silent death](MEMORY-WALL-DEATH.md) — debugging a port that
   dies with no evidence: cdb invocation pitfalls, the illegal-instruction
   emulation noise, and the memory-exhaustion memcpy crash it revealed.
+- [EVICTION-RACE.md](EVICTION-RACE.md) — the streaming eviction races its own copies on a slow host; deferred unmaps and defensive writes
