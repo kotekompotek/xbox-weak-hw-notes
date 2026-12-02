@@ -77,3 +77,27 @@ anything whose driver caps below 6.6 cannot run its output at all, no
 matter how valid the DXIL. The weak-hardware path requires a bindful
 (descriptor-table) emission tier targeting SM 6.5 or lower — a separate
 backend, not a flag.
+
+## Resolution (2026-12-02 evening): control experiment verdict
+
+Every capability hypothesis was measured and exonerated on the GTX 1050
+through the Agility device itself: shader model 6.8, wave_ops=true,
+int64=true, ResourceBindingTier=3, tiled resources 3. Yet psox still refused
+244 pipelines deterministically per shader, spread across 83 distinct root
+signatures, zero overlap with successes.
+
+**The control experiment settled it**: the Vice-Tay lineage (same VIctory
+ancestry, independently continued) was built and booted on the *same machine,
+same game files, same driver*. Result: `refused_attempts=0` across the entire
+boot — every pipeline the game requested was created. Same shaders, same GPU,
+same DXIL feature demands. The refusals are therefore a defect of the psox
+lineage's pipeline construction or shader emission, **not a hardware, driver,
+or capability limit**. Pascal exonerated in full.
+
+Practical consequence: work continues on the Vice-Tay lineage rather than
+backporting individual fixes. Bonus measurements from the same boot: Vice-Tay
+renders the account picker at 89 fps where psox managed 24-28, carries an
+in-game telemetry overlay (fps/CPU/GPU/VRAM), sizes its caches for 8 GB
+machines automatically (small-memory profile), and ships a memory-aware
+shader-compile scheduler that learns per-shader compile costs. For anyone
+maintaining a fork: diff against Vice-Tay before diagnosing further.
