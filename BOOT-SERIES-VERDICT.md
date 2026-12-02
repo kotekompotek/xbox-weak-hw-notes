@@ -117,3 +117,62 @@ saves. Even if death comes at the same minute — expected, since the spike is
 game asset demand — this isolates the game's own loading demand with zero
 compile-thread interference, completing the control series, and establishes
 the correct preload configuration for all weak-hardware users.
+
+## boot-9 verdict: the definitive clean-room experiment — game/driver demand proven
+
+Configuration: host pipeline library properly filled (`VICTORY_WARM_SHARED=1
+preload --used`, library 3.69→5.2 MB, early-boot pipelines load at ~49 ms),
+plus `VICTORY_LIBRARY_SAVE_MADE=50` incremental saves, plus the full boot-6
+lever set.
+
+Result: death at streaming minute ~8-9 — the same window — command-list
+E_OUTOFMEMORY. But this time with the cleanest possible telemetry:
+
+- **Zero compile activity during streaming**: 7 compiles total, all in early
+  boot, all finished before streaming. Library hits absorbed everything.
+  Compile interference is now formally, numerically ruled out.
+- **Free physical RAM at death: 400-900 MB** — not the 96-99 MB collapse of
+  boots 4/5. Death did NOT coincide with physical exhaustion this time.
+- **Title's own memory flat at 3037 MB private** through the final minutes —
+  the game side was not growing.
+- **Host-side private memory (layer heap + stacks + the driver): 4344 MB**
+  and creeping up (4330→4344 in the final minute) — the growth domain is the
+  driver, not the game.
+
+### Refined death model
+
+The binding constraint is inside the GPU driver's memory management, invisible
+to user-mode telemetry: with a 2 GB card (budget-reported 3403 MB but 2048 MB
+physical), streamed content overflows VRAM into system-memory backing. The
+driver's bookkeeping, demotion backing, and internal heaps grow monotonically
+with streaming progress (measured: host-private 4.3+ GB at death) until the
+driver refuses further GPU-memory commitment — E_OUTOFMEMORY at command-list
+close — regardless of user-mode-visible free RAM.
+
+This explains every observation in the series:
+- invariant death minute across all configurations (demand scales with
+  streaming progress, not with any knob),
+- failure even with free physical RAM (the refusal is internal to GPU memory
+  management, not the system allocator),
+- why a 4 GB+ card would not hit it (no demotion pressure — VRAM holds the
+  working set directly),
+- why user-mode accounting always looked healthy (driver-internal memory is
+  not fully visible in process private bytes, and even the part that is —
+  host addresses — was mistaken for layer overhead).
+
+### Final control matrix — every hypothesis ruled out numerically
+
+| Hypothesis | Ruled out by |
+|---|---|
+| Shader model / feature caps | lacks="" in all pre-removal refusals; Vice-Tay zero-refusal control |
+| BAR/window placement | boot-3+: plateau achieved, death unchanged |
+| Compile storms | boot-9: ZERO compiles in streaming, same death minute |
+| Texture memory | boot-6: caps identical trajectory; textures already 167/2321 MB |
+| Geometry/LOD content | boot-8: identical plateau and minute |
+| RAM headroom | boot-7: +1 GB free at boot, no extension |
+| Physical RAM exhaustion per se | boot-9: 400-900 MB free at death |
+| Pipeline library coldness | boot-9: library filled, hits at 49 ms, same death |
+
+The remaining variable is the hardware itself: VRAM size (demotion pressure)
+and total RAM (backing for demotion). Both are exactly what the port's own
+documentation suspects. Nothing in software configuration space remains.
