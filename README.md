@@ -30,3 +30,16 @@ Techniques and pitfalls found while bringing a modern console title down to an
 - [EVICTION-PHYSICAL-PRESSURE.md](EVICTION-PHYSICAL-PRESSURE.md) — why commit-charge eviction never triggers on weak machines with big page files, and the physical-memory watermark fix
 - [TOOLCHAIN-TARGET-TRAP.md](TOOLCHAIN-TARGET-TRAP.md) — default-target builds silently miss the Agility SDK opt-in; a boot without it is not evidence about any code change
 - [EMPTY-INPUT-LAYOUT-NULL.md](EMPTY-INPUT-LAYOUT-NULL.md) — empty Vec::as_ptr() is 0x8, not null: the input-layout trap behind 148/150 pipeline refusals
+- [BOOT-SERIES-VERDICT.md](BOOT-SERIES-VERDICT.md) — nine controlled boots, the complete negative-results matrix, and the driver-internal memory wall: death is invariant across every software lever because GPU-memory commitment refusal scales with streaming progress, not knobs
+- [PIPELINE-LIBRARY-ANALYSIS.md](PIPELINE-LIBRARY-ANALYSIS.md) — preload never fills the host pipeline library by default (VICTORY_WARM_SHARED), the save-cycle trap that keeps fatal-zone pipelines from persisting, and the correct weak-hardware preload configuration
+- [SPIKE-DEATH-ANALYSIS.md](SPIKE-DEATH-ANALYSIS.md) — the loading-completion phase transition: memory death is a demand spike, not a gradual cliff
+- [BAR-INVERSION-FINDING.md](BAR-INVERSION-FINDING.md) — the shared_is_small heuristic inverts on asymmetric hosts (2GB card + 8GB RAM)
+- [HYDRA-DEATH-CASCADE.md](HYDRA-DEATH-CASCADE.md) — the full cascade instrumentation: E_OUTOFMEMORY pipeline refusal to device reset
+- [MEMORY-ARCHITECTURE-COMPARISON.md](MEMORY-ARCHITECTURE-COMPARISON.md) — how DXVK/vkd3d/Hydra differ in memory admission, and what weak hardware needs
+- [WEAK-HARDWARE-REPORT.md](WEAK-HARDWARE-REPORT.md) — the structured report: what works, what dies, what would fix it
+- [LANDSCAPE-2026-12.md](LANDSCAPE-2026-12.md) — the port project landscape after the DMCA wave: VIctory-Hydra as the surviving merge fork
+- [HYDRA-FIRST-BOOT.md](HYDRA-FIRST-BOOT.md) — first Hydra measurements on weak hardware: 139fps menus, half the commit of Vice-Tay
+- [DEVICE-REMOVAL-DEATH.md](DEVICE-REMOVAL-DEATH.md) — device reset 0x887A0007 anatomy on 2GB VRAM
+- [VICE-TAY-MIGRATION.md](VICE-TAY-MIGRATION.md) — the control experiment that acquitted Pascal hardware: zero pipeline refusals vs psox's 244
+- [INPUT-PROGRESSION-GAMEPAD.md](INPUT-PROGRESSION-GAMEPAD.md) — scripted input through the first-run wizard; focus-aware injection requirements
+- [SM66-PIPELINE-REFUSALS.md](SM66-PIPELINE-REFUSALS.md) — the resolution of the shader-model investigation
