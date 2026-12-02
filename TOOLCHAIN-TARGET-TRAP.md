@@ -33,3 +33,17 @@ Rules that would have prevented it:
 - The runtime warning exists precisely because this is easy to do:
   grep the boot log for "Agility opt-in" before diagnosing anything
   else. A boot without the opt-in is not evidence about any code change.
+
+
+## Root cause addendum: PATH shadowing
+
+In our case the deeper cause was not the missing --target flag alone:
+a chocolatey-installed rustc (C:/ProgramData/chocolatey/bin/rustc)
+shadowed the rustup shim in PATH, so even the pinned rust-toolchain.toml
+override never engaged — chocolatey rustc knows nothing of rustup target
+installations and answers cannot find crate for std for any explicit
+target, while quietly building host-target binaries into the default
+target directory the rest of the time. Diagnosis: which rustc must
+resolve to ~/.cargo/bin/rustc. Fix without reinstalling anything:
+invoke ~/.cargo/bin/cargo explicitly (the shim honors the pin), or
+reorder PATH. Check first, believe nothing else.
