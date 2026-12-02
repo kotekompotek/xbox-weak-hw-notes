@@ -27,3 +27,4 @@ Techniques and pitfalls found while bringing a modern console title down to an
 - [DXIL-SIGNATURE-ALIGNMENT.md](DXIL-SIGNATURE-ALIGNMENT.md) — signature parts must pad names to 4 bytes; the terse-validation-failure diagnostic; PSV0 cross-check requirements for validator 1.8
 - [INPUT-FEATURE-TRAP.md](INPUT-FEATURE-TRAP.md) — the cargo profile/feature confusion that silently disabled all scripted input for weeks
 - [DXIL-VALIDATION-GUIDE.md](DXIL-VALIDATION-GUIDE.md) — the complete field guide to emitting validating DXIL: container alignment, signature padding/dedup, PSV0 for validator 1.8, typed-store merging
+- [EVICTION-PHYSICAL-PRESSURE.md](EVICTION-PHYSICAL-PRESSURE.md) — why commit-charge eviction never triggers on weak machines with big page files, and the physical-memory watermark fix
