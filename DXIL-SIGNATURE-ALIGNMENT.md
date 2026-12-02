@@ -51,3 +51,20 @@ the emitted `OSG1` against dxc's own for the *same* logical content — one
 `SV_Target` element — showed the missing two padding bytes in seconds. The
 game corpus was never needed, and could never have isolated it: the lesson
 is to keep minimal synthetic emit-validate tests for every stage.
+
+## Addendum: the string table deduplicates (the last ISG1 mismatch)
+
+After padding fixed the terse failures, multi-input pixel and vertex
+shaders still failed with `Container part 'Program Input Signature' does
+not match expected for module`. Byte-comparison against a dxc reference
+with identical logical content (four inputs, COLOR0/1 + TEXCOORD0/1)
+showed every element field identical except the name offsets: dxc keys
+the string table by the semantic string — both COLOR rows point at one
+shared "COLOR" — while we wrote one copy per element. The validator
+rebuilds the part from module metadata and byte-compares; duplication is
+never reproduced. Dedup by name for all elements, not only system values.
+Result on the live GTA VI corpus: vertex+pixel validation 19/53 → 50/53,
+mesh 18/18, compute 411/412. Diagnostic unlock: `dxc -dumpbin` parses
+unsigned containers fine even though the validator refuses them — full
+ISG1/OSG1/PSV0 tables plus bitcode disassembly, indispensable for this
+class of bug.
