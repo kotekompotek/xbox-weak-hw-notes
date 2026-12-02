@@ -11,3 +11,15 @@ Techniques and pitfalls found while bringing a modern console title down to an
 - [RDNA to DXIL translation](RDNA-TO-DXIL-TRANSLATION.md) — approximation beats
   refusal: which wrong-but-rendered corners are safe, from the live corpus of a
   GTA-scale title (412/419 compute, 18/18 mesh translating).
+
+- [The DXBC part-alignment trap](DXBC-ALIGNMENT-TRAP.md) — pipeline creation
+  fails with E_INVALIDARG when hand-built DXBC containers pack parts tight;
+  148/149 live refused pipelines had misaligned bytecode lengths.
+
+- [DXIL typed-UAV stores must write all four channels](DXIL-TYPED-UAV-STORES.md)
+  — partial console stores (dmask) are illegal in DXIL; load-modify-write merge
+  as the correct lowering, validated 98.5% of a 419-shader compute corpus.
+
+- [Capturing the silent death](MEMORY-WALL-DEATH.md) — debugging a port that
+  dies with no evidence: cdb invocation pitfalls, the illegal-instruction
+  emulation noise, and the memory-exhaustion memcpy crash it revealed.
