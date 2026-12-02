@@ -95,3 +95,25 @@ content-side lever.
 The hardware verdict stands: 8 GB RAM is below the floor for GTA VI world
 loading on any current port; the translation stack itself is proven innocent —
 all its measurable overheads were controlled for and ruled out one by one.
+
+## boot-8 verdict: LOD content reduction — negative
+
+`VICTORY_LOD_SCALE=0.5` + `VICTORY_SMALL_CULL=1` on top of the full boot-6/7
+set: identical memory trajectory (same 2350 MB card plateau), death at
+streaming minute ~9-10 with the same command-list E_OUTOFMEMORY. Geometry
+content is not the spike driver either — consistent with the texture-cap
+result, since both asset classes were already shown small next to the spike's
+multi-GB demand. Every content-side and memory-management lever class is now
+exhausted: placement, compile warmth, textures, geometry, headroom.
+
+## boot-9 (prepared): the clean-isolation experiment
+
+Two findings from pipeline-library analysis motivate the final boot:
+preload never wrote to the host pipeline library (VICTORY_WARM_SHARED
+defaults off — only the driver cache was warmed), and the 180 s save cadence
+means fatal-zone pipelines never persist across boots (VICTORY_LIBRARY_SAVE_MADE
+defaults off). boot-9 fills the library properly, then boots with incremental
+saves. Even if death comes at the same minute — expected, since the spike is
+game asset demand — this isolates the game's own loading demand with zero
+compile-thread interference, completing the control series, and establishes
+the correct preload configuration for all weak-hardware users.
