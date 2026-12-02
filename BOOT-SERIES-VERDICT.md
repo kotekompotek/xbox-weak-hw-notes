@@ -44,6 +44,8 @@ outcome? If yes: the margin is thin and the machine is tantalizingly close —
 modest hardware addition (8→16 GB RAM) or freeing more would flip it. If no:
 the spike exceeds anything RAM management can provide at 8 GB total.
 
+> **CORRECTION (2026-12-03 late, see ENV-PURGE-TRAP.md)**: every knob in boots 3-10 was silently stripped by victory play env purge — none reached the game. Negative knob results below are void as knob tests (valid as measurements of DEFAULT config). Config-independent findings stand. boot-11 is the first verified-delivery boot.
+
 ## boot-7 verdict: NO — RAM freeing does not flip it
 
 boot-7 booted with ~3.5 GB free physical RAM (vs ~2.5 GB typical), all else
