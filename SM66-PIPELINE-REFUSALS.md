@@ -45,3 +45,35 @@ minimal matching root signature, and call `CreateComputePipelineState`
 directly. Vary one input at a time (shader model declared in the DXIL bit
 vs root signature version vs flags) until the E_INVALIDARG flips to
 success — the flipped bit is the cause.
+
+## CONFIRMED root cause (same day, hours later)
+
+`CheckFeatureSupport(D3D12_FEATURE_SHADER_MODEL)` on the machine, driver
+582.28 (Jan 2026 — newest branch), Windows 10 19045:
+
+- input 0x66 returns **0x65** — the device is clamped to Shader Model 6.5.
+- input 0x67 is rejected E_INVALIDARG by the inbox runtime entirely.
+
+Every refused pipeline is SM 6.6, every successful one is below: the
+E_INVALIDARG refusals are the device honestly reporting that it cannot run
+Shader Model 6.6. No translator fix at the pipeline layer can change that.
+
+### Why victory never refused them early
+
+The shader-model gate only fires when the caps query *succeeds* and reports
+a lower model. On this machine the gate never fired — the query path inside
+the Agility-loaded process either returns nothing usable or the comparison
+never sees `0x65 < 0x66`. A caps query that errors out must be treated as
+"unsupported", never as "proceed".
+
+### The hard consequence for weak-hardware translation
+
+`ResourceDescriptorHeap[]` / `SamplerDescriptorHeap[]` dynamic indexing —
+the mechanism behind root signatures with
+`CBV_SRV_UAV_HEAP_DIRECTLY_INDEXED` — is a Shader Model 6.6 feature. A
+translator whose binding architecture is built on heap indexing has a hard
+floor at SM 6.6 hardware: Pascal (GTX 10xx), all pre-Turing NVIDIA, and
+anything whose driver caps below 6.6 cannot run its output at all, no
+matter how valid the DXIL. The weak-hardware path requires a bindful
+(descriptor-table) emission tier targeting SM 6.5 or lower — a separate
+backend, not a flag.
