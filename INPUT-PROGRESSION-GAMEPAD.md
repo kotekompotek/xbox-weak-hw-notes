@@ -110,3 +110,19 @@ boot-18 tests `--set VICTORY_RAW_KEYS=0`. If wizard input becomes reliable,
 this confirms a v2.1 regression report: raw-keys default breaks
 injected/input-emulation scenarios (also relevant for Steam Input,
 remote desktop, macro tools — anything non-physical).
+
+## CONFIRMED (boot-18): VICTORY_RAW_KEYS=0 fully restores injected input
+
+With `--set VICTORY_RAW_KEYS=0` the very first injected A press advanced the
+account picker, and the legal-wizard checkboxes toggled with single A presses
+(Enter) on the highlighted row — the wizard was completed in under a minute
+after boot-17 spent hours stuck. Activation is plain A; no scroll-gate, no
+dpad-right. The v2.1 default raw-input keyboard path breaks non-physical
+input delivery (keybd_event/SendInput injection, presumably also macro
+tools/remote input): navigation partially lands through the full-sync
+correction path but activation timing is lost, making menus effectively
+impossible to drive. Workaround is complete; upstream regression report
+filed in Hydra issue #36.
+
+Wizard sequence (RAW_KEYS=0): A/Enter toggles the highlighted checkbox;
+dpad up/down move rows; Подтвердить activates once both boxes are checked.
