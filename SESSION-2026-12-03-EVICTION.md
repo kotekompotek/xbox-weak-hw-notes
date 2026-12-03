@@ -125,3 +125,23 @@ fires continuously we get the first-ever texture recycling on this card.
 - NEXT: watch for intro cinematic/menu. New-game flow unknown territory - capture screens often.
   If menu appears: navigate with vigemfeed. GOAL: reach gameplay, test stick input (LS_UP etc).
 - vigemfeed alive pid? verify: tasklist | findstr vigemfeed. Feeder cmds: echo "A" >> /d/6PORT/padkeys.txt
+
+## boot-33 HANDOFF (12:22 UTC) - read this first if context lost
+- boot-32 postmortem: wizard re-passed manually 12:06 (saves moved -> wizard reset), world-load burst
+  hit queue 15151, eviction HELD card at 2405 (70%) and pipeline flowed 6min (uploads 518, queue
+  drained to 7409) - BEST streaming yet. Then absolute-zero stall 12:10-12:16 (admission deadlock:
+  weighed 3143 vs line 2807). Killed manually. KEY EVIDENCE: eviction stats line says 14148/16742
+  idle textures "not to be taken (a slot shaders pick by index shows them)" - shader-index pinning
+  is why eviction magnitudes are tiny. Eviction helps but cannot defeat admission deadlock alone.
+- boot-33 (pid 4324, launched 12:21:45): SAME as boot-32 + VICTORY_TEXTURE_ROOM_PERCENT=100
+  (effective line 3147 vs 2807 = +340MB admission room) + FSR_FRAMEGEN=0 (was 1 - pure overhead
+  at 2-5fps). pool1536 evict65 warm-cache(8GB) workers2. paddrive33+samp33 running (paddrive
+  timeline started 12:20, 2min early vs game - wizard needs MANUAL pass again ~12:36).
+- WIZARD MANUAL SEQUENCE (proven twice): wait for purple wizard screen, then:
+  echo "UP" >> /d/6PORT/padkeys.txt (x2, 2s apart), echo "A" >> ... (checks box1), echo "DOWN" x2,
+  echo "A" (confirm). Verify by screen capture between steps! Box2 usually pre-checked.
+- Screen capture: powershell CopyFromScreen one-liner -> D:\6PORT\cap32.png then read the png.
+- IF boot-33 stalls at absolute zero again despite room100: the wall is structural - next levers
+  are (a) VICTORY_TEXTURE_BUDGET_MB explicit (replaces room logic), (b) accept multi-boot cache
+  warming, (c) pagefile raise to 46GB per Hydra recommendation (C: now has 26GB free).
+- Watch for: does card pin point move past 2405? does eviction fire more? does queue drain fully?
