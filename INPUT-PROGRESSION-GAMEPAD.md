@@ -48,3 +48,22 @@ hold(ord('Y'))
 
 Do not bother with `SetForegroundWindow` or window messages: input is global
 async-key state. Do not tap keys faster than a frame.
+
+## v2.1 addendum (boot-17, 2026-12-03): checkbox widgets and input flakiness
+
+- The legal-terms wizard checkboxes do NOT toggle with A (Enter). **dpad-right
+  (right arrow) toggles checkbox state** — observed working, though
+  intermittent.
+- Input delivery is unreliable in long chained sequences: presses are dropped
+  or doubled, so blind multi-step scripts desynchronize (a right meant for
+  box2 can uncheck box1). Causes unidentified; possibly frame-timing edges.
+- Background automation that spams keys interferes with manual sequences —
+  kill input loops before scripted menu navigation.
+- The v2.1 first-run flow reaches the legal wizard directly on a fresh
+  profile; a pre-existing autosave instead lands in a save-load error menu
+  ("Не удалось загрузить игру") which is gamepad-prompt driven.
+- Mouse clicks do not reach the wizard (native mouse is for the F1 menu
+  only, not title input).
+- Brute-force approach: with boundary-idempotent arrow spam + toggle/confirm
+  cycles, the wizard is an absorbing-state random walk — it completes
+  eventually without supervision. Script: wizard-bruteforce.ps1.
