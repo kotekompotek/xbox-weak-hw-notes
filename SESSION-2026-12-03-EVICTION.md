@@ -207,3 +207,14 @@ fires continuously we get the first-ever texture recycling on this card.
   real commit headroom, pool/budget can grow and the machine stops paging-livelocking. Requires
   user admin action. This is now THE critical path along with EDGE_MAX=256 (proven world-complete
   combo: EDGE_MAX=256+room100 got furthest - boot-34 reached world).
+
+## PAGEFILE RAISED (13:25 UTC) - REBOOT REQUIRED, READ AFTER REBOOT
+- User approved pagefile raise. Physical limits: only ~32GB free disk combined, set max feasible:
+  c:\pagefile.sys 16384 fixed + d:\pagefile.sys 18432 fixed = 34GB total (+8GB RAM = 42GB commit).
+  Set via registry PagingFiles multi-string. REQUIRES REBOOT to take effect.
+- hibernation DISABLED (powercfg /h off) - freed ~7GB on C:. Re-enable: powercfg /h on.
+- C: free was 19.7GB after cleanup; bcpack cache on C: is 10GB and capped 20GB - watch C: pressure.
+- AFTER REBOOT MUST: 1) restart vigemfeed.exe (D:\6PORT\vigemfeed.exe, verify: xinput test slot0)
+  2) relaunch boot-36 with PROVEN config: boot34.sh style = EDGE_MAX=256 + room100 + evict65 +
+  pool can now RISE to 3072-4608 (commit headroom!) 3) boot-34 config reached WORLD - replicate
+  then push further. boot scripts in D:\6PORT\bootNN.sh, keys: echo "A" >> /d/6PORT/padkeys.txt
