@@ -145,3 +145,23 @@ fires continuously we get the first-ever texture recycling on this card.
   are (a) VICTORY_TEXTURE_BUDGET_MB explicit (replaces room logic), (b) accept multi-boot cache
   warming, (c) pagefile raise to 46GB per Hydra recommendation (C: now has 26GB free).
 - Watch for: does card pin point move past 2405? does eviction fire more? does queue drain fully?
+
+## boot-34 CRITICAL HANDOFF (12:40 UTC) - READ FIRST AFTER COMPACTION
+- boot-33 postmortem: died 12:36 watchdog +0x2279daa BUT uploads hit 1939MB (4x boot-32's 518!).
+  room100 unleashed admission: card pinned 3807 over budget, queue never drained (6-10k), delivery
+  hit zero. VERDICT: wall is CAPACITY not speed - the working set doesn't fit, decode speed irrelevant.
+- THE FIX FOUND: VICTORY_TEXTURE_EDGE_MAX (resource.rs:1450) - mip-clamps textures the title fills;
+  2048px texture at 256 = 1/64 memory. Upstream built it exactly for weak cards ("scene at 720p
+  samples largest levels seldom"). boot-34 tests it at 256 (aggressive; floor is 64).
+- boot-34: pid 16156, launched 12:39:20 = boot-33 config + EDGE_MAX=256 (room100 evict65 pool1536
+  FSR0 warm-cache-9GB). Note: boot34.sh has duplicate ROOM_PERCENT lines (harmless).
+- infra: samp34 logging CSV. wizwatch ARMED until 13:02 - auto-feeds wizard sequence on purple
+  detection (log: /d/6PORT/wizwatch.log). paddrive NOT running for boot34 - feed manually if needed:
+  echo "A" >> /d/6PORT/padkeys.txt (cmds: A B X Y UP DOWN LEFT RIGHT LS_UP etc)
+- WATCH: wizard ~12:53-56, world burst after. KEY METRIC: does card stay UNDER budget now?
+  Does queue fully drain? If world load completes -> cinematic -> gameplay test with LS_UP!
+- capture screen: powershell CopyFromScreen -> D:\6PORT\cap32.png, read it. Game window may be
+  behind IDE (user watches) - PrintWindow fails (no MainWindowHandle this boot?? window invisible
+  in enum - investigate if needed; screen capture works when window visible/focused)
+- if boot-34 STILL deadlocks: next lever VICTORY_TEXTURE_BUDGET_MB explicit or EDGE_MAX=64
+- publish results to upstream issue #36 as kotekompotek (gh auth as that account)
