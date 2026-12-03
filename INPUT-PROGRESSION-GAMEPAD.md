@@ -126,3 +126,28 @@ filed in Hydra issue #36.
 
 Wizard sequence (RAW_KEYS=0): A/Enter toggles the highlighted checkbox;
 dpad up/down move rows; Подтвердить activates once both boxes are checked.
+
+## Focus-stealing root cause + automation primitives (boot-19/20 findings)
+
+1. **Focus theft is the remaining input-flakiness cause**: Windows popups
+   (Store promos, notifications, IDE windows) steal foreground from the game
+   window. Hydra's input path gates on focus in BOTH modes
+   (`if !focused { return Vec::new() }` in `Keyboard::held`), so input dies
+   whenever the game is not the foreground window. Mitigation: focusguard.ps1
+   watchdog re-foregrounds the victory window every 5 s.
+2. **Letter keys scan-code path**: polling mode synthesizes scan codes via
+   `MapVirtualKeyW(MAPVK_VK_TO_VSC_EX)`, so letters should work — but the
+   exact conditions need verification. Non-letter keys (Enter, arrows, Esc)
+   are proven reliable.
+3. **`VICTORY_INPUT_REPLAY=<file>` / `VICTORY_INPUT_RECORD=<file>`**: built-in
+   pad-tape automation. Line format: `ms slot buttons lt rt lx ly rx ry` all
+   hex (float bits); `wait` holds until `<file>.go` exists. Button bits:
+   A=4 B=8 X=0x10 Y=0x20 MENU=1 VIEW=2 UP=0x40 DOWN=0x80 LEFT=0x100
+   RIGHT=0x200 LB=0x400 RB=0x800 L3=0x1000 R3=0x2000. ly=+1.0 (3f800000) is
+   stick-up (W). This bypasses keyboard injection entirely — the designed
+   path for unattended boots and gameplay-input tests.
+4. **Memory-crash hypothesis (boot-18)**: the title queried system memory
+   status right before its crash. Knob `VICTORY_TITLE_MEMORY_LIMIT_MB`
+   (min 2048) overrides the reported console memory budget — candidate for
+   reducing crash-under-pressure by making the game stream more
+   conservatively. Untested; boot-21 candidate.
