@@ -184,3 +184,13 @@ fires continuously we get the first-ever texture recycling on this card.
 - IF success: publish to issue #36 as kotekompotek immediately - EDGE_MAX+default-room is THE fix.
 - capture: powershell CopyFromScreen -> D:\6PORT\cap32.png, read png. Game window visible when
   not covered by IDE. vigemfeed MUST be alive - check tasklist | findstr vigem
+
+## boot-35 status 13:13 - IN BLACKNESS PHASE (post-compaction: keep monitoring!)
+- wizard does NOT reappear in boots 33+ (acceptance persisted in victory profile, not saves) -
+  wizwatch unnecessary now. boot-34 reached world WITHOUT wizard - that's how.
+- boot-35 at 13:12: black loading screen 31.7fps (same as boot-24's blackness phase), card 3564
+  raw (over budget but WEIGHED admission may be fine - raw can exceed), queue 12113, uploads
+  froze at 734 for 3+min. VERDICT PENDING: either benign blackness-phase pause or deadlock.
+- NEXT CHECK: if uploads move at all (even +1MB) = trickling alive, wait it out (boot-24 took
+  9min blackness). If frozen 5+ min = deadlock confirmed, EDGE_MAX insufficient alone.
+- part5 published: comment 7379209134 (EDGE_MAX breakthrough + admission-brake lesson).
