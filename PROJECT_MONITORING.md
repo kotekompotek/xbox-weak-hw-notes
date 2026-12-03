@@ -86,3 +86,13 @@ NEXT SESSION PRIORITIES:
    itself logs the DRED faulting address = names the failing allocation class.
    Drive picker/wizard by injection per INPUT-MAP.md.
 3. Report DRED results upstream in issue #36.
+
+## HANDOFF ADDENDUM — boot-25-DRED in flight (07:39 UTC)
+
+boot-25 (pid 1282, 07:23 UTC) running DIAG build with VICTORY_D3D12_DRED=faults —
+log /d/6PORT/hydra-boot25.log. wizarddrive.ps1 automation passed picker+dialog
+unassisted but random-walks the wizard loop (state at 07:38: box1 ✗ box2 ✓).
+FIRST: check screen — if wizard incomplete, finish manually (Enter/Down/Down/Enter
+injection, focus window). Then WAIT for death and grep hydra-boot25.log for
+dred/fault/removed — the faulting allocation address names the failing class.
+boot-24 memory data: card usage +42MB/min monotonic, died 319MB over budget.
