@@ -73,3 +73,18 @@ with letters dead — always clear crashed boots' autosaves before relaunch.
 - 3.5s long-hold Enter during credits: coincided with a transition to black loading;
   attribution unclear (GTA skip pattern is usually hold-A — can't rule out that the
   long hold DID trigger the skip into the heavy loading phase).
+
+## INPUT SOLVED: ViGEm virtual Xbox 360 pad (2026-12-03)
+
+The entire class of input problems is dead. Infrastructure now live on the machine:
+- **ViGEmBus v1.22.0 driver installed** (nefarius/ViGEmBus release MSI, service running)
+- **vigemfeed.exe** built locally with mingw gcc from nefarius/ViGEmClient v1.16.18.0
+  source (one patch: added missing `#include <thread>`). Source: /d/6PORT/vigemfeed.c.
+  Watches `D:/6PORT/padkeys.txt` for appended lines `"<NAME> [hold_s]"` and drives a
+  virtual Xbox 360 pad through XInput. Names: A B X Y UP DOWN LEFT RIGHT LB RB LT RT
+  L3 R3 START BACK LS_UP/DOWN/LEFT/RIGHT RS_* (full-strength sticks).
+- Verified end-to-end: XInputGetState(0) returns connected; sending `X 3.0` reads back
+  wButtons=0x4000 live. Hydra reads XInput natively, so the game now sees a REAL pad —
+  X button, sticks, everything. The corrupt-save menu is passable, cinematic skip
+  holds work, wizard is trivially A-driven.
+- vigemfeed must be running during boots (the pad detaches if it exits).
