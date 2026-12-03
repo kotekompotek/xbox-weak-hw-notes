@@ -1,0 +1,16 @@
+boot-13 convergence test — recorded Thu Dec  3 05:38:26     2026
+05:39:39 fps: 29.8 fps, 33.5 ms/frame (3.6 preparing: copies 0.7 ms 0.0 MB, textures 0.0 ms 0.3 MB; 0.0 on the GPU; 0.2 copying back 0.0 MB), 8 draws/frame |  |  | host-made pipelines total: 0
+05:40:51 fps: 29.9 fps, 33.5 ms/frame (2.3 preparing: copies 0.6 ms 0.0 MB, textures 0.0 ms 0.5 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 9 draws/frame |  |  | host-made pipelines total: 0
+05:42:13 fps: 4.5 fps, 221.3 ms/frame (148.9 preparing: copies 47.9 ms 23.7 MB, textures 9.6 ms 20.2 MB; 48.2 on the GPU; 64.7 copying back 1.9 MB), 528 draws/frame |  |  | host-made pipelines total: 0
+05:43:49 fps: 3.7 fps, 268.3 ms/frame (166.9 preparing: copies 62.1 ms 26.3 MB, textures 4.9 ms 25.6 MB; 54.0 on the GPU; 69.8 copying back 1.1 MB), 614 draws/frame |  |  | host-made pipelines total: 0
+05:45:28 fps: 0.4 fps, 2620.5 ms/frame (707.1 preparing: copies 296.4 ms 28.7 MB, textures 178.0 ms 114.5 MB; 545.6 on the GPU; 49.6 copying back 0.9 MB), 1199 draws/frame |  |  | host-made pipelines total: 0
+05:47:02 fps: 2.6 fps, 389.5 ms/frame (215.8 preparing: copies 79.8 ms 26.6 MB, textures 6.7 ms 40.1 MB; 102.2 on the GPU; 72.5 copying back 1.0 MB), 632 draws/frame |  |  | host-made pipelines total: 0
+05:49:02 fps: 3.2 fps, 315.4 ms/frame (233.6 preparing: copies 87.3 ms 27.5 MB, textures 4.9 ms 27.8 MB; 40.6 on the GPU; 80.3 copying back 1.1 MB), 691 draws/frame |  |  | host-made pipelines total: 0
+05:50:41 fps: 2.9 fps, 339.6 ms/frame (249.6 preparing: copies 60.0 ms 27.8 MB, textures 11.3 ms 38.1 MB; 83.8 on the GPU; 75.0 copying back 1.1 MB), 689 draws/frame |  |  | host-made pipelines total: 0
+
+=== PROCESS ENDED at Thu Dec  3 05:51:42     2026 ===
+2026-12-03T00:50:41.676224Z  WARN victory_gpu::host: no upload buffer error=Экземпляр устройства GPU приостановлен. Для определения соответствующего действия используйте GetDeviceRemovedReason. (0x887A0005) size=262144
+2026-12-03T00:50:41.676232Z  WARN victory_gpu::host: no upload buffer error=Экземпляр устройства GPU приостановлен. Для определения соответствующего действия используйте GetDeviceRemovedReason. (0x887A0005) size=262144
+2026-12-03T00:50:41.676280Z  WARN victory_gpu::host: no upload buffer error=Экземпляр устройства GPU приостановлен. Для определения соответствующего действия используйте GetDeviceRemovedReason. (0x887A0005) size=262144
+2026-12-03T00:50:41.676290Z  WARN victory_gpu::host: no upload buffer error=Экземпляр устройства GPU приостановлен. Для определения соответствующего действия используйте GetDeviceRemovedReason. (0x887A0005) size=262144
+2026-12-03T00:50:41.676345Z  WARN victory_gpu::host: no upload buffer error=Экземпляр устройства GPU приостановлен. Для определения соответствующего действия используйте GetDeviceRemovedReason. (0x887A0005) size=262144

@@ -1,0 +1,12 @@
+boot-13 convergence test — recorded Thu Dec  3 05:52:35     2026
+05:53:39 fps: 30.0 fps, 33.3 ms/frame (0.6 preparing: copies 0.0 ms 0.0 MB, textures 0.0 ms 0.0 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 14 draws/frame |  |  | host-made pipelines total: 0
+05:54:43 fps: 30.0 fps, 33.3 ms/frame (0.3 preparing: copies 0.0 ms 0.0 MB, textures 0.0 ms 0.0 MB; 0.0 on the GPU; 0.0 copying back 0.0 MB), 1 draws/frame |  |  | host-made pipelines total: 0
+05:55:44 fps: 30.0 fps, 33.4 ms/frame (0.8 preparing: copies 0.2 ms 0.0 MB, textures 0.0 ms 0.4 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 9 draws/frame |  |  | host-made pipelines total: 0
+05:56:53 fps: 29.5 fps, 33.9 ms/frame (2.4 preparing: copies 0.3 ms 0.0 MB, textures 1.6 ms 0.6 MB; 0.0 on the GPU; 0.2 copying back 0.0 MB), 9 draws/frame |  |  | host-made pipelines total: 0
+05:58:08 fps: 29.8 fps, 33.5 ms/frame (1.5 preparing: copies 0.4 ms 0.0 MB, textures 0.0 ms 0.4 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 9 draws/frame |  |  | host-made pipelines total: 0
+05:59:30 fps: 30.0 fps, 33.3 ms/frame (3.6 preparing: copies 0.5 ms 0.0 MB, textures 0.0 ms 0.4 MB; 0.0 on the GPU; 0.3 copying back 0.0 MB), 9 draws/frame |  |  | host-made pipelines total: 0
+06:00:50 fps: 29.7 fps, 33.7 ms/frame (3.8 preparing: copies 1.2 ms 0.0 MB, textures 0.0 ms 0.4 MB; 0.0 on the GPU; 0.2 copying back 0.0 MB), 9 draws/frame |  |  | host-made pipelines total: 0
+06:02:18 fps: 30.2 fps, 33.2 ms/frame (2.9 preparing: copies 0.7 ms 0.0 MB, textures 0.0 ms 0.4 MB; 0.0 on the GPU; 0.4 copying back 0.0 MB), 8 draws/frame |  |  | host-made pipelines total: 0
+06:04:11 fps: 5.0 fps, 200.2 ms/frame (122.3 preparing: copies 33.0 ms 17.0 MB, textures 3.4 ms 17.8 MB; 57.2 on the GPU; 57.9 copying back 0.5 MB), 381 draws/frame |  |  | host-made pipelines total: 0
+
+=== PROCESS ENDED at Thu Dec  3 06:05:12     2026 ===
