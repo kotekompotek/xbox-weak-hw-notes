@@ -86,3 +86,27 @@ events; (b) gamepad-device enumeration anomaly in v2.1 (kind=0x10 callback
 with devices=0 eight seconds into boot); (c) an unknown game-logic gate.
 Resolution path: physical keyboard test — if physical input toggles,
 the injection path is at fault; if not, it is a translation-layer defect.
+
+## ROOT CAUSE FOUND (boot-17→18): v2.1 raw-input keyboard path vs injection
+
+v2.1 reads keyboard through **Raw Input** (RIDEV_INPUTSINK on a message-only
+window, `gameinput.rs` `Keyboard::held`). Key facts:
+
+- `VICTORY_RAW_KEYS=0` disables the raw path and falls back to the old
+  `GetAsyncKeyState` polling (`all_down()` at every poll) — the exact path
+  injected `keybd_event` input was documented to work through.
+- The raw path is gated on `focused` and merges raw events with periodic
+  full-sync polls; the interaction with injected input is intermittent:
+  navigation presses partially land (some reach via full-sync correction),
+  activation timing gets lost.
+- System-level probe confirms injection is healthy: `keybd_event` down/up
+  is visible in `GetAsyncKeyState` exactly as physical input. The loss is
+  inside the raw-input merge logic, not Windows input delivery.
+- Additional v2.1 evidence: "prompts gamepad pictures: CONTROLS is not
+  KEYBOARD" — the wizard shows gamepad prompts, so checkbox activation
+  expects the fallback-pad buttons whose state builds from the raw keys.
+
+boot-18 tests `--set VICTORY_RAW_KEYS=0`. If wizard input becomes reliable,
+this confirms a v2.1 regression report: raw-keys default breaks
+injected/input-emulation scenarios (also relevant for Steam Input,
+remote desktop, macro tools — anything non-physical).

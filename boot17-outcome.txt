@@ -31,3 +31,14 @@ boot-13 convergence test — recorded Thu Dec  3 07:52:43     2026
 08:23:59 fps: 30.0 fps, 33.3 ms/frame (0.6 preparing: copies 0.2 ms 0.0 MB, textures 0.0 ms 0.3 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 34 draws/frame |  |  | host-made pipelines total: 0
 08:25:02 fps: 30.0 fps, 33.3 ms/frame (1.1 preparing: copies 0.4 ms 0.3 MB, textures 0.0 ms 0.3 MB; 0.0 on the GPU; 0.0 copying back 0.0 MB), 41 draws/frame |  |  | host-made pipelines total: 0
 08:26:05 fps: 30.0 fps, 33.3 ms/frame (0.9 preparing: copies 0.3 ms 0.0 MB, textures 0.0 ms 0.3 MB; 0.0 on the GPU; 0.0 copying back 0.0 MB), 34 draws/frame |  |  | host-made pipelines total: 0
+08:27:08 fps: 30.0 fps, 33.3 ms/frame (1.3 preparing: copies 0.4 ms 0.5 MB, textures 0.0 ms 0.2 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 44 draws/frame |  |  | host-made pipelines total: 0
+08:28:11 fps: 30.0 fps, 33.3 ms/frame (1.0 preparing: copies 0.4 ms 0.0 MB, textures 0.0 ms 0.3 MB; 0.0 on the GPU; 0.0 copying back 0.0 MB), 34 draws/frame |  |  | host-made pipelines total: 0
+08:29:15 fps: 30.0 fps, 33.3 ms/frame (1.2 preparing: copies 0.4 ms 0.0 MB, textures 0.0 ms 0.3 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 34 draws/frame |  |  | host-made pipelines total: 0
+08:30:18 fps: 30.0 fps, 33.3 ms/frame (0.6 preparing: copies 0.2 ms 0.0 MB, textures 0.0 ms 0.2 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 34 draws/frame |  |  | host-made pipelines total: 0
+08:31:22 fps: 30.1 fps, 33.3 ms/frame (0.6 preparing: copies 0.2 ms 0.0 MB, textures 0.0 ms 0.3 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 34 draws/frame |  |  | host-made pipelines total: 0
+08:32:26 fps: 30.0 fps, 33.3 ms/frame (1.1 preparing: copies 0.5 ms 0.0 MB, textures 0.0 ms 0.3 MB; 0.0 on the GPU; 0.0 copying back 0.0 MB), 34 draws/frame |  |  | host-made pipelines total: 0
+08:33:29 fps: 30.0 fps, 33.3 ms/frame (0.7 preparing: copies 0.2 ms 0.1 MB, textures 0.0 ms 0.3 MB; 0.0 on the GPU; 0.0 copying back 0.0 MB), 48 draws/frame |  |  | host-made pipelines total: 0
+08:34:33 fps: 30.0 fps, 33.3 ms/frame (1.0 preparing: copies 0.4 ms 0.1 MB, textures 0.0 ms 0.3 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 47 draws/frame |  |  | host-made pipelines total: 0
+08:35:38 fps: 30.0 fps, 33.3 ms/frame (2.3 preparing: copies 0.9 ms 0.1 MB, textures 0.0 ms 0.3 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 47 draws/frame |  |  | host-made pipelines total: 0
+
+=== PROCESS ENDED at Thu Dec  3 08:36:38     2026 ===
