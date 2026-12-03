@@ -59,3 +59,30 @@ NEXT SESSION PRIORITIES:
 - boot-22 in flight: VICTORY_TITLE_MEMORY_LIMIT_MB=12288 experiment (bigger
   Level-3 pools vs watchdog). Wizard passed via injection again (Enter+arrows
   reliable; letters impossible on this machine without keys-file).
+
+## 2026-12-03 final — boot-24 RECORD 36min; two death modes separated; DRED armed
+
+boot-24 survived **~36 minutes in-world** (record; intro credits → 9-min black-screen
+bulk streaming → sunrise coast cinematic) and died of **host GPU device removal**
+(DXGI_ERROR_DEVICE_REMOVED), NOT the streaming watchdog. The project now has two
+cleanly separated killers: (1) the title's streaming watchdog (int3 suicide, 7-10min
+deaths in dense visible city — boot-20/22), (2) driver device removal — the true
+2GB-VRAM wall that ends every long run. boot-24 dodged the watchdog entirely because
+cinematic/black phases keep streaming throughput ahead of demand. Memory-report
+theory formally dead (boot-22 with 12GB reported died FASTER). Published: #36
+comment 7370751838.
+
+Input firm: keys-file passes system dialogs instantly but is unreliable in the
+legal wizard — injection (keybd_event) is the proven wizard path. X button has NO
+keyboard path without physical pad hardware (`first_pad` early-returns on empty
+pads[0]) — always delete Player~* corrupt saves before booting. Gameplay input
+verification (W in free-roam) still never achieved — all boots die in cinematics.
+
+NEXT SESSION PRIORITIES:
+1. diag build was RUNNING at handoff (pid 1194, log /d/6PORT/diagbuild.log,
+   `cargo build --locked --profile diag -p victory --features diagnostics` in
+   /d/6PORT/hydra). Check completion: /d/6PORT/hydra/target/diag/victory.exe.
+2. Run /d/6PORT/boot25dred.sh — boots with VICTORY_D3D12_DRED=faults; the death
+   itself logs the DRED faulting address = names the failing allocation class.
+   Drive picker/wizard by injection per INPUT-MAP.md.
+3. Report DRED results upstream in issue #36.
