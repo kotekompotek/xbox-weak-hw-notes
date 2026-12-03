@@ -112,3 +112,23 @@ bandwidth — the mechanical chain to the watchdog's zero-resident tripwire.
 Knobs seen in copystat comments so far: VICTORY_ROOT_TAILS, VICTORY_CARD_WINDOWS_LATE.
 Open: identify what the giant 30-56MB/frame regions ARE (streaming buffers? upload
 staging?) and what retention/copy policy knobs reduce the churn.
+
+## boot-26 (2026-12-03) — first save-load boot: starvation stall forensics
+
+Path: virtual-pad X button passed the corrupt-save menu (first time ever), prologue autosave (1%) created, "load saved game?" yes. Then black-screen load for 20 min until watchdog death at 09:02 UTC.
+
+Measured stall dynamics (config STREAM_POOL_MB=1536, no eviction):
+- texture upload queue: 8589 waiting @09:00:12 -> 9654 @09:00:46 -> 11956 @09:05 (+500/min growth)
+- uploaded bytes FLAT at 632-633 MB the whole time - zero upload progress
+- GPU copies 0.0 MB/frame, textures 0.0 ms/frame, 1 draw/frame at stable 30fps
+- physical disk D: read rate 0 MB/s (confirmed via performance counter)
+- texture memory: 2195 MB in use, only 138 MB free in blocks
+- textures let go with slots under pressure (VICTORY_SLOT_EVICT): 0 - never once in project history
+- xmem still active: 209 title views noted per 10 s (game kept requesting, nothing delivered)
+- death: same watchdog int3 +0x2279daa, Breakpad 50 MB payload
+
+Interpretation: texture memory fills during the prologue-load asset burst; with eviction never enabled nothing is ever freed; uploads block on no-room; the streaming pipeline starves to zero deliveries; watchdog fires. Consistent with boot-24's monotonic +42 MB/min card growth ending in device-removed at +319 MB over budget - same root cause, different wall.
+
+KEY FINDING: VICTORY_SLOT_EVICT is opt-in (=1 exactly), default OFF (resource.rs slot_evict_settings). Auto-Tune.ps1 does NOT set it. In every boot so far textures could enter the card but never leave. boot-27 is the first test with SLOT_EVICT=1 plus the Auto-Tune weak-hardware set (pool 4608, bcpack SSD cache 10 GB, dstorage workers 2).
+
+BCPACK CACHE finding: BcpackCache::from_env reads ONLY process env vars (VICTORY_BCPACK_CACHE_DIR / VICTORY_CACHE_DIR) - the victory.toml/env-file fallback in Config does NOT reach it. No boot before 27 ever had the cache: --set VICTORY_CACHE_DIR=... is required (it does set_var). Confirmed active in boot-27 log: "SSD stream cache (ZLIB+BCPack v2) ready".
