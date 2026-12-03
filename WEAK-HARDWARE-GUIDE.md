@@ -95,3 +95,20 @@ Portable recommendations that fell out of this work:
 4. A third memory watermark on DXGI budgets — driver-internal consumption
    is invisible to physical/commit floors; deaths happen with hundreds of
    MB apparently free.
+
+## Addendum: convergence measured (boot-13)
+
+Second survival with identical config but warm library. Measured gains:
+pipelines loaded=900 vs made=223, **zero** compile refusals (vs 155 cold),
+frame-time recovery 4x faster. The first boot on a machine is expensive;
+every later one is cheaper. Do not delete `%LOCALAPPDATA%\victory\cache`.
+
+## Hardware-capability ceilings independent of memory (Pascal/GTX 10xx)
+
+Some pipelines are refused for missing device features — `barycentrics`
+(E_INVALIDARG refusals) and the mesh-shader pipeline. No software
+configuration fixes these; content using them will never render on GTX
+10xx. Observed consequence in-world: vegetation and props draw, but
+terrain-level geometry may be absent (also consistent with the 0.2 world
+scale — the two causes are not yet separated). Turing+ (GTX 16xx/RTX)
+clears this ceiling.
