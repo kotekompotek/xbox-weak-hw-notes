@@ -41,3 +41,21 @@ NEXT SESSION PRIORITIES:
 - Death: title crash (Breakpad) ~10 min in-world, not device hang — the same
   crash-under-pressure mode as boot-14. Input was never tested in-world
   (cutscene phase throughout).
+
+## 2026-12-03 late — streaming watchdog root-caused; keys-file input channel
+
+- **The deterministic in-world death is the title's own streaming-progress
+  watchdog** (STREAMING-WATCHDOG.md): zero resident streaming slots while the
+  world loader pumps → deliberate int3 at +0x2279daa. Same address in boots
+  14/18/20, config-independent. Content reducers cannot help (cinematic's
+  mandatory streaming set). Published upstream: comments 7368370717 (watchdog),
+  7368632559 (input layout).
+- **Letters die on non-US layouts**: scan-code synthesis via MapVirtualKeyW is
+  layout-dependent; pad_key requires the US scan position. Russian layout →
+  X/W/A/S/D all dead in injection AND physical input (polling mode).
+- **VICTORY_KEYS_FILE is the correct input channel** — live file-append keys,
+  focus/layout immune. NOTE: backslashes in the `--set` path get eaten by bash
+  unquoted — use forward slashes or single quotes: `--set 'VICTORY_KEYS_FILE=D:/6PORT/keys.txt'`.
+- boot-22 in flight: VICTORY_TITLE_MEMORY_LIMIT_MB=12288 experiment (bigger
+  Level-3 pools vs watchdog). Wizard passed via injection again (Enter+arrows
+  reliable; letters impossible on this machine without keys-file).
