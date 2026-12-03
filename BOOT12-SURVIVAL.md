@@ -64,3 +64,28 @@ configuration alone — the wall is soft, not hard, when memory waste is
 eliminated.
 Not proven: playable frame rate, world visibility (screen mostly black during
 the thrash, draws in progress), long-term stability, loading completion time.
+
+## Update: world rendering confirmed visually
+
+~40 minutes into boot-12: the opening scene draws — sunset sky, ocean
+horizon, coastal vegetation silhouettes (sparse: WORLD_DIST_SCALE=0.2 means
+4% area), atmospheric haze, 284-2149 draws/frame. See
+boot12-world-rendering.png. Frame time recovering: 6.8 s at the worst of the
+spike, 1.4 s, then ~0.85 s within half an hour — the thrash is subsiding as
+loading completes. fps oscillates 0.2-1.2 depending on frame content.
+
+The iterative-convergence loop is proven in the same boot: the pipeline
+library grew 5.2 to 33.7 MB capturing 370 streaming pipelines no boot ever
+survived long enough to save before. A boot-13 would start warmer still.
+
+## Final significance chain
+
+1. 8 GB RAM + 2 GB VRAM was measured insufficient — nine boots, every death
+   at the same minute (when all knobs were inert anyway, see ENV-PURGE-TRAP).
+2. The wall was precisely located: WDDM shared-memory budget 3615 MiB on
+   8 GB, crossed by the world-activation spike.
+3. Software configuration — no hardware change — keeps the shared domain
+   ~900 MiB under budget through the spike: the machine survives.
+4. The world renders. At ~1 fps it is a proof, not gameplay — but every
+   remaining problem (thrash, compile-under-pressure refusals, convergence
+   warmth, input) is a tuning target, not a wall.
