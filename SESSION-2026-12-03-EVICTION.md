@@ -66,3 +66,32 @@ config-caused, bisect; clean run => one-off.
 - Eviction: never triggered so far (card flat at 2352/3403 = 69% < 85% line).
   Texture-block-level fullness vs card-percent trigger mismatch noted in
   upstream comment 7375355268.
+
+## THE STRUCTURAL DEADLOCK - fully decoded (boot-28/boot-29 shared stall signature)
+
+Both boots (pool 4608 AND pool 1536!) ended in the same stall: texture creation
+frozen, index-uploads frozen, queue exploding to 12k+, card pinned at exactly
+2352-2353 MB (69% of 3403 budget). Root cause decoded in victory-gpu resource.rs:
+
+1. Texture admission test (host.rs "texture queue's room"):
+   weighed = used - blocks_free + buffers_kept(438) + targets_kept(230)
+   vs effective_line = room_line - face_headroom(256 MB)
+   room_line default = max(budget - max(768MB, budget/20), budget*0.9) = 3063 MB here
+   effective = 2807 MB (82.5%)
+   boot-29 measured: weighed 2941 > 2807 => "no room, new textures wait" PERMANENTLY.
+2. Eviction (VICTORY_SLOT_EVICT) triggers only when card usage passes 85% of
+   budget (2892 MB). But card usage can NEVER reach 2892 because texture
+   admission stops feeding it at ~2353 (buffers+targets+headroom eat the line).
+3. Result: textures wait for room -> admissions stop -> card frozen below
+   eviction trigger -> nothing ever freed -> deadlock by design. Zero eviction
+   events in every run in project history confirms.
+
+The misalignment is structural on small cards: buffer/target reservations
+(668 MB) plus face headroom (256 MB) consume the gap between the admission
+line and the eviction trigger. Upstream's own comment in room_percent() knows
+about the starvation: "94 gives the textures about that much back (runs 170-174)".
+
+boot-30 fix attempt: VICTORY_SLOT_EVICT_PERCENT=65 (eviction fires BELOW the
+natural pin point, so the moment the card fills eviction starts recycling) +
+VICTORY_TEXTURE_ROOM_PERCENT=94 (line raised per upstream note). If eviction
+fires continuously we get the first-ever texture recycling on this card.
