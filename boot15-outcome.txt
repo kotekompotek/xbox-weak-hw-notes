@@ -1,0 +1,21 @@
+boot-13 convergence test — recorded Thu Dec  3 06:06:43     2026
+06:07:48 fps: 30.0 fps, 33.3 ms/frame (0.3 preparing: copies 0.0 ms 0.0 MB, textures 0.0 ms 0.0 MB; 0.0 on the GPU; 0.0 copying back 0.0 MB), 1 draws/frame |  |  | host-made pipelines total: 0
+06:08:51 fps: 30.0 fps, 33.4 ms/frame (0.4 preparing: copies 0.0 ms 0.0 MB, textures 0.0 ms 0.0 MB; 0.0 on the GPU; 0.0 copying back 0.0 MB), 14 draws/frame |  |  | host-made pipelines total: 0
+06:09:53 fps: 30.0 fps, 33.3 ms/frame (0.3 preparing: copies 0.0 ms 0.0 MB, textures 0.0 ms 0.0 MB; 0.0 on the GPU; 0.0 copying back 0.0 MB), 1 draws/frame |  |  | host-made pipelines total: 0
+06:10:58 fps: 30.0 fps, 33.4 ms/frame (2.6 preparing: copies 1.2 ms 0.0 MB, textures 0.0 ms 0.7 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 9 draws/frame |  |  | host-made pipelines total: 0
+06:12:09 fps: 30.2 fps, 33.1 ms/frame (7.3 preparing: copies 1.5 ms 0.0 MB, textures 0.0 ms 0.4 MB; 0.0 on the GPU; 0.2 copying back 0.0 MB), 8 draws/frame |  |  | host-made pipelines total: 0
+06:13:27 fps: 30.0 fps, 33.3 ms/frame (2.7 preparing: copies 0.3 ms 0.0 MB, textures 0.0 ms 0.5 MB; 0.0 on the GPU; 0.3 copying back 0.0 MB), 8 draws/frame |  |  | host-made pipelines total: 0
+06:14:49 fps: 30.0 fps, 33.4 ms/frame (2.7 preparing: copies 0.3 ms 0.0 MB, textures 0.0 ms 0.4 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 9 draws/frame |  |  | host-made pipelines total: 0
+06:16:16 fps: 29.9 fps, 33.4 ms/frame (5.8 preparing: copies 0.8 ms 0.0 MB, textures 0.0 ms 0.5 MB; 0.0 on the GPU; 0.4 copying back 0.0 MB), 9 draws/frame |  |  | host-made pipelines total: 0
+06:17:32 fps: 30.0 fps, 33.3 ms/frame (3.7 preparing: copies 0.8 ms 0.0 MB, textures 0.0 ms 0.4 MB; 0.0 on the GPU; 0.2 copying back 0.0 MB), 9 draws/frame |  |  | host-made pipelines total: 0
+06:18:44 fps: 30.0 fps, 33.3 ms/frame (4.1 preparing: copies 0.8 ms 0.0 MB, textures 0.0 ms 0.4 MB; 0.0 on the GPU; 0.3 copying back 0.0 MB), 8 draws/frame |  |  | host-made pipelines total: 0
+06:20:12 fps: 3.6 fps, 277.1 ms/frame (158.7 preparing: copies 46.0 ms 25.9 MB, textures 5.3 ms 24.4 MB; 76.6 on the GPU; 100.8 copying back 2.2 MB), 538 draws/frame |  |  | host-made pipelines total: 0
+06:21:35 fps: 0.2 fps, 6150.7 ms/frame (5666.2 preparing: copies 49.4 ms 21.7 MB, textures 0.7 ms 5.3 MB; 16.7 on the GPU; 115.7 copying back 1.2 MB), 426 draws/frame |  |  | host-made pipelines total: 0
+06:23:10 fps: 1.8 fps, 562.0 ms/frame (185.3 preparing: copies 72.3 ms 34.4 MB, textures 1.1 ms 6.7 MB; 285.6 on the GPU; 111.4 copying back 2.0 MB), 585 draws/frame |  |  | host-made pipelines total: 0
+06:24:48 fps: 1.3 fps, 789.8 ms/frame (175.8 preparing: copies 72.7 ms 35.2 MB, textures 1.9 ms 8.8 MB; 255.3 on the GPU; 516.3 copying back 2.1 MB), 615 draws/frame |  |  | host-made pipelines total: 0
+06:26:21 fps: 1.5 fps, 666.3 ms/frame (196.7 preparing: copies 67.6 ms 31.8 MB, textures 2.9 ms 8.3 MB; 175.1 on the GPU; 77.1 copying back 2.2 MB), 681 draws/frame |  |  | host-made pipelines total: 0
+06:27:30 fps: 2.7 fps, 366.8 ms/frame (157.0 preparing: copies 36.7 ms 34.9 MB, textures 3.0 ms 7.3 MB; 130.4 on the GPU; 110.1 copying back 2.2 MB), 663 draws/frame |  |  | host-made pipelines total: 0
+
+=== PROCESS ENDED at Thu Dec  3 06:28:31     2026 ===
+2026-12-03T01:27:18.509231Z ERROR victory_gpu::host: relay: the device was lost before fence value 65609 was reached (once it is, every fence reads u64::MAX); device removed: Графический процессор не будет отвечать на дальнейшие команды — вероятнее всего, потому, что запрашивающим приложением передана недопустимая команда. (0x887A0006); a diagnostics build with VICTORY_D3D12_DEBUG=1 names the command
+VIctory: host GPU failure: relay: the device was lost before fence value 65609 was reached (once it is, every fence reads u64::MAX); device removed: Графический процессор не будет отвечать на дальнейшие команды — вероятнее всего, потому, что запрашивающим приложением передана недопустимая команда. (0x887A0006); a diagnostics build with VICTORY_D3D12_DEBUG=1 names the command
