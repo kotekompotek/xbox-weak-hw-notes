@@ -194,3 +194,16 @@ fires continuously we get the first-ever texture recycling on this card.
 - NEXT CHECK: if uploads move at all (even +1MB) = trickling alive, wait it out (boot-24 took
   9min blackness). If frozen 5+ min = deadlock confirmed, EDGE_MAX insufficient alone.
 - part5 published: comment 7379209134 (EDGE_MAX breakthrough + admission-brake lesson).
+
+## boot-35 VERDICT (13:18): deadlock confirmed, killed
+- uploads frozen 734MB for 7+min, card pinned 3563, queue 12046 stuck. Same admission deadlock,
+  later and further but not defeated. EDGE_MAX shrinks textures but card still fills to the line
+  and shader-pinned textures can't be evicted -> zero delivery.
+- PARADOX DOCUMENTED: admission control stops new textures; old ones unevictable; nothing moves.
+  The missing piece is either eviction that can release shader-index-pinned textures, or memory
+  headroom so large the working set never reaches the line.
+- NEXT STRUCTURAL LEVER: pagefile raise to 46GB per Hydra's own recommendation (log prints it
+  every boot: "game can take about 48GB, Windows gives at most 40GB"). C: has 26GB free. With
+  real commit headroom, pool/budget can grow and the machine stops paging-livelocking. Requires
+  user admin action. This is now THE critical path along with EDGE_MAX=256 (proven world-complete
+  combo: EDGE_MAX=256+room100 got furthest - boot-34 reached world).
