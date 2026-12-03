@@ -165,3 +165,22 @@ fires continuously we get the first-ever texture recycling on this card.
   in enum - investigate if needed; screen capture works when window visible/focused)
 - if boot-34 STILL deadlocks: next lever VICTORY_TEXTURE_BUDGET_MB explicit or EDGE_MAX=64
 - publish results to upstream issue #36 as kotekompotek (gh auth as that account)
+
+## boot-35 CRITICAL HANDOFF (13:02 UTC) - READ FIRST AFTER COMPACTION
+### BREAKTHROUGH: WORLD LOAD COMPLETED in boot-34!
+- boot-34 (EDGE_MAX=256 + room100 + evict65): WORLD LOAD COMPLETED - Vice City visible rendering
+  at dusk, 336 draws/frame, city lights to horizon (screenshot cap evidence in session). First time
+  ever the initial streaming finished! Textures visibly low-detail (256px clamp) but scene alive.
+  Survived ~3min in-world, died 12:57 same watchdog +0x2279daa: card pinned 4013 OVER budget -
+  room100 removed admission brake, card physically overfilled, delivery hit zero. uploads 2631MB record.
+- KEY LESSON: room100 + EDGE_MAX is wrong combo. Mip-clamp shrinks the working set 4-16x, so
+  DEFAULT admission control can work as designed. boot-35 tests: EDGE_MAX=256 + default room(90%)
+  + evict65 + pool1536 + FSR0 + warm cache 10.2GB.
+- boot-35: pid 8896 launched 13:01. samp35 CSV logging. wizwatch re-armed until ~13:40.
+  paddrive NOT running - manual feed if needed: echo "A" >> /d/6PORT/padkeys.txt
+- TIMELINE estimate: picker ~13:05-08, wizard ~13:15, world burst after, decisive ~13:20-25.
+- SUCCESS CRITERIA: card stays UNDER 3403 budget (admission working), queue drains, world load
+  completes, survival past 10min in-world = goal reached, then GAMEPLAY TEST (LS_UP via padkeys).
+- IF success: publish to issue #36 as kotekompotek immediately - EDGE_MAX+default-room is THE fix.
+- capture: powershell CopyFromScreen -> D:\6PORT\cap32.png, read png. Game window visible when
+  not covered by IDE. vigemfeed MUST be alive - check tasklist | findstr vigem
