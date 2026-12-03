@@ -18,3 +18,29 @@
    Log confirms: "physical streaming pool budget (4608 MiB) Done" and
    "SSD stream cache (ZLIB+BCPack v2) ready".
 5. paddrive27.sh feeds the virtual pad on the autosave-exists timeline.
+
+## SYSTEM BUGCHECK during boot-27 (09:19 UTC) — forensic record
+
+First BSOD in the machine's event history (zero prior 1001/bugcheck events,
+zero WHEA). Bugcheck 0x7e SYSTEM_THREAD_EXCEPTION_NOT_HANDLED, exception code
+0x80000003 (STATUS_BREAKPOINT) in kernel context at 0xfffff8050df452b3.
+Minidump: C:\Windows\Minidump\120326-24625-01.dmp (1.4 MB, PAGEDU64 triage
+format, no embedded MDMP stream, no plaintext .sys module names found).
+MEMORY.DMP failed to write completely (disk full at the time, 25% only).
+
+State at crash (from hydra-boot27.log, ends 09:18:05 mid-stats):
+- commit FLAT 7909-7910 MB for minutes; card FLAT 2352/3403 MB (69%)
+- SLOT_EVICT never triggered (needs 85% = 2892 MB) — eviction is NOT the cause
+- texture queue 940 slots, 0 due; 1913 host copies since start
+- xmem views still actively noted (453/10 s)
+- log stops mid-line — instantaneous kernel death, no userspace warning
+
+New-in-boot-27 variables vs all prior boots: SLOT_EVICT=1 (never fired),
+pool 4608 (vs 1536), BCPack SSD cache first-ever-active, vigem pad feeding
+through boot (but boot-26 fed for 40 min with no system crash).
+User-mode code cannot bugcheck the kernel: culprit is necessarily a kernel
+driver — nvlddmkm, ViGEmBus/xusb22, or kernel memory manager paths.
+
+boot-28 = identical config with cache raised to 20 GB (C: had 26 GB free
+after the reboot cleanup). Reproducibility test: same-spot crash =>
+config-caused, bisect; clean run => one-off.
