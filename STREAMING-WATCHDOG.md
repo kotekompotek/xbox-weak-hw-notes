@@ -73,3 +73,25 @@ delivers. Survival correlates with the demand/throughput ratio of the current sc
 not wall-clock time. boot-16's 35-min record presumably had a similarly lucky
 scene sequence. The lever against the watchdog is therefore: increase streaming
 throughput or reduce concurrent demand (WORLD_DIST_SCALE already at 0.2).
+
+## boot-24 death forensics — the TWO death modes are now separated (2026-12-03)
+
+boot-24 survived **~36 minutes in-world** (record, tied/past boot-16's 35) and died
+NOT by the streaming watchdog but by **host GPU device removal** at 07:08:53 UTC:
+`relay: the device was lost before fence value 182133 was reached … device removed:
+DXGI_ERROR_DEVICE_REMOVED` (driver: GPU will not respond). Preceded by seconds of
+`no upload buffer` warnings (device instance lost).
+
+So the project now has two clearly separated death modes:
+1. **Streaming watchdog** (title suicide int3 at +0x2279daa): 7-10 min deaths in
+   boot-20/22 during dense visible city; boot-24 never hit it — the cinematic and
+   black-screen phases keep streaming throughput ahead of demand.
+2. **Driver device removal** (the original 2GB-VRAM/8GB-RAM wall): what actually
+   ends long runs. It is INDEPENDENT of the watchdog — even perfect streaming
+   luck cannot dodge it. boot-24's record survival simply moved the wall later.
+
+Implication: fighting the watchdog (texture/dstorage knobs) only helps until the
+device-removal wall; the decisive missing datum is the DRED removal reason
+(diag build pending). Note tension: raising VICTORY_TEXTURE_BUDGET_MB means more
+GPU-memory pressure → device removal sooner; lowering it starves streaming →
+watchdog sooner. The 2GB card sits exactly in the vice.
