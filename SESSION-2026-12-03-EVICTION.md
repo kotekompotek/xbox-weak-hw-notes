@@ -112,3 +112,16 @@ fires continuously we get the first-ever texture recycling on this card.
 - STRATEGIC PIVOT boot-32: NEW-GAME path (boot-24's survivable 36-min profile)
   + aligned eviction + warm cache (8GB). Save moved aside to force new-game flow.
   Goal: reach actual gameplay for first-ever character control test.
+
+## boot-32 live handoff (12:07 UTC)
+- boot-32 launched 11:49: NEW-GAME path (saves moved to /d/6PORT/saves-backup), pool1536+evict65+warm cache
+- IMPORTANT DISCOVERY: VICTORY_TITLE_WATCHDOG env var exists - title's 30s watchdog at +0x23cf683
+  is ALREADY neutered by default (log: "is told to quit"); =1 leaves it alone. The +0x2279daa int3
+  deaths are a DIFFERENT mechanism (likely title-internal streaming starvation detector, inside
+  recompiled title code - probably NOT env-controllable).
+- 12:06: wizard re-passed MANUALLY via vigemfeed (it reset because saves moved): UP UP A (check box1),
+  DOWN DOWN, A on Подтвердить. Both boxes checked, wizard completed, now in post-wizard load.
+- paddrive32 timeline active but wizard needed manual help again - future: automate this sequence
+- NEXT: watch for intro cinematic/menu. New-game flow unknown territory - capture screens often.
+  If menu appears: navigate with vigemfeed. GOAL: reach gameplay, test stick input (LS_UP etc).
+- vigemfeed alive pid? verify: tasklist | findstr vigemfeed. Feeder cmds: echo "A" >> /d/6PORT/padkeys.txt
