@@ -1,0 +1,60 @@
+# The streaming-progress watchdog — root cause of all in-world deaths (2026-12-03)
+
+## Summary
+
+Every in-world run ends at the same image offset `+0x2279daa` with exception
+`0x80000003` (int3), regardless of version (v2.0/v2.1) or reducer configuration.
+Disassembly of the prepared image shows this is the title's own deliberate
+self-termination: a streaming-progress watchdog.
+
+## Mechanism (offsets in the prepared scarlett image)
+
+- Watchdog routine spans roughly `+0x2279a30`..`+0x2279d60`:
+  - reads a progress/state struct, computes a rate value with float math
+  - builds a 1024-entry dword work array on the stack, dispatches parallel work
+  - per element: bit test against a residency bitmap — context object at
+    `+0x4d9eda0`, bitmap base pointer at ctx+0x290, index masked to 22 bits
+    (4M asset ids), dword index = id/32, bit = id%32
+  - sums positive results into ebx
+- Verdict logic at `+0x2279d8f`:
+  - if any bit set (ebx != 0) → exit normally
+  - if zero bits set: read g1 byte (at image rva 0x7446279) via accessor `+0x48ebc0`
+    and g2 byte (rva 0xab731e0)
+  - crash if g1 > 1 (post-boot state) OR g2 bit0 set (loader pumping)
+- `int3` trap at `+0x2279daa` with jmp-back stub — deterministic crash site.
+
+## The loader-active flag (g2)
+
+The writer at `+0x1c82b38` (function starting `+0x1c82b20`):
+- sets g2=1, then spins in a pump loop calling frame-step and virtual progress
+  functions (`+0x22159f0`, `+0x1474e00`, `+0x9d8ec0`, `+0x54f5080`, virtual call
+  `[rax+0x10]`) until completion, then clears g2=0 at `+0x1c82c14`.
+- This is the world-load pump. The watchdog runs inside this phase.
+- g2 is also tested at `+0x9da9c3`, `+0x110c77e` and by the accessor the
+  watchdog prologue calls (`+0x1f8b540` region).
+
+## Callers of the watchdog
+
+- `+0xca33ef` and `+0x110c779` — the latter sits right before a `cmp g2,1`.
+
+## Interpretation
+
+"Loader pumping but zero streaming slots resident" = broken beyond recovery,
+from the title's perspective. On 8 GB/2 GB hardware, streaming starves to a
+full stall minutes into the first cinematic; the watchdog fires deterministically.
+The memory-status query 2 ms before death is the crash-dump chain (first and
+only call in the run — Hydra logs once), not the trigger.
+
+Content reducers (foliage/iter/shadow tier 0) cannot help: the cinematic's
+mandatory streaming set is not world-detail content. boot-16's 35-minute v2.0
+survival remains the anomaly to explain — possibly slower fps meant fewer
+watchdog evaluations per minute, or the streaming load differed.
+
+## Open experiment directions
+
+1. `VICTORY_TITLE_MEMORY_LIMIT_MB=12288` — bigger Level-3 physical pools (boot-21)
+2. `VICTORY_STREAM_POOL_MB` sweep 512/768/1024 — less churn vs mandatory-fit tradeoff
+3. Whether the stall is raw exhaustion or a pressure-triggered admission deadlock
+   in Hydra's texture pipeline (fixable upstream if the latter)
+4. Skipping the intro cinematic (if input allows) to reach the smaller-radius
+   gameplay streaming set
