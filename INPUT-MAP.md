@@ -88,3 +88,20 @@ The entire class of input problems is dead. Infrastructure now live on the machi
   X button, sticks, everything. The corrupt-save menu is passable, cinematic skip
   holds work, wizard is trivially A-driven.
 - vigemfeed must be running during boots (the pad detaches if it exits).
+
+## boot-26: X BUTTON WORKS — first-ever pass of the corrupt-save menu (2026-12-03)
+
+boot-26 (release build + ViGEm virtual pad): the paddrive.sh automation fed `X 2.0`
+twice at the corrupt-save menu; the menu was passed for the first time in the project
+(weeks of keyboard-only attempts all failed). Observed sequence: picker → settings-error
+dialog → **loading arts (Jason/Leonida official art)** → the game detected boot-25's
+autosave and offered "ЗАГРУЗИТЬ СОХРАНЕННУЮ ИГРУ? ДА[A]/НЕТ[B]" — A pressed, loading.
+
+IMPORTANT DISCOVERY: boot-25's autosave reads **"Пролог (1%)"** — the intro sequence
+IS the game's prologue with its own progress percentage. An autosave at 1% means
+boot-25 got through the very beginning only. Loading this save should drop into the
+prologue at 1% — potentially skippable or short.
+
+paddrive.sh: timed feeder for padkeys.txt — picker/dialog/wizard/skip phases.
+Wizard never appeared in boot-26: the X-path bypasses it (or wizard acceptance
+finally persisted — watch for it in future boots).
