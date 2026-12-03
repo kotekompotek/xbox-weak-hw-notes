@@ -62,3 +62,14 @@ with letters dead — always clear crashed boots' autosaves before relaunch.
   physical hardware in the current Hydra build, except through whatever path the
   wizard/picker keyboard reading provides (Enter/arrows/Esc natively).
 - `VICTORY_KBM_GTA` is default-ON (parse_default_on) — hydra_kbm_pad translation active.
+
+## boot-24 in-world input tests (2026-12-03)
+
+- Esc injected during opening credits: NO skip (credits kept rolling). A second Esc
+  during the coast cinematic also no skip. No pause menu ever appeared — but the
+  run never left the cinematic sequences, so this is inconclusive for free-roam.
+- W held 2.5s during cinematic: no visible effect (expected — no character control
+  in cinematics; the free-roam input test remains undone).
+- 3.5s long-hold Enter during credits: coincided with a transition to black loading;
+  attribution unclear (GTA skip pattern is usually hold-A — can't rule out that the
+  long hold DID trigger the skip into the heavy loading phase).

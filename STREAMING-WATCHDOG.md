@@ -58,3 +58,18 @@ watchdog evaluations per minute, or the streaming load differed.
    in Hydra's texture pipeline (fixable upstream if the latter)
 4. Skipping the intro cinematic (if input allows) to reach the smaller-radius
    gameplay streaming set
+
+## boot-24 survival anomaly (2026-12-03)
+
+boot-24 (clean formula + keys-file + INPUT_RECORD, no experimental knobs) survived
+**26+ minutes in-world** vs boot-20/22's 7-10/2 min. Key structural difference:
+after ~4 min of visible intro cinematic, the game entered a ~9-minute BLACK-SCREEN
+heavy streaming phase (2-3 draws/frame, 29fps), then emerged into a continuing
+daytime coast cinematic. During black-screen streaming the watchdog never fired —
+consistent with the model: the watchdog kills when streaming requests go UNFULFILLED,
+and bulk sequential loading can actually progress at ~150 textures/5s throughput,
+while the panning visible-city phase demands more concurrent assets than the pipe
+delivers. Survival correlates with the demand/throughput ratio of the current scene,
+not wall-clock time. boot-16's 35-min record presumably had a similarly lucky
+scene sequence. The lever against the watchdog is therefore: increase streaming
+throughput or reduce concurrent demand (WORLD_DIST_SCALE already at 0.2).
