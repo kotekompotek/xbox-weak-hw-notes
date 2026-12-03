@@ -95,3 +95,20 @@ device-removal wall; the decisive missing datum is the DRED removal reason
 (diag build pending). Note tension: raising VICTORY_TEXTURE_BUDGET_MB means more
 GPU-memory pressure → device removal sooner; lowering it starves streaming →
 watchdog sooner. The 2GB card sits exactly in the vice.
+
+## boot-25: DRED armed but wrong death mode — watchdog struck first (2026-12-03)
+
+boot-25 (diag build, VICTORY_D3D12_DRED=faults confirmed active in log: "crash tracing
+on (device-removed data)") died at ~13 min in-world by the SAME watchdog int3 at
++0x2279daa — NOT device removal. The DRED capture only helps if a boot survives the
+watchdog long enough to hit the GPU wall (like boot-24's lucky scene path did).
+
+### The copy-churn bandwidth lead (from boot-25 copystat, diag build only)
+In the final minutes the copy machinery was refreshing **2.7-3.6 GB per ~6s window**
+(~500 MB/s sustained) — shadow-copy synchronization of host copies, with individual
+regions of 30-56 MB/frame each. On a machine whose memory subsystem is already
+collapsed by paging, this churn plausibly starves the actual asset streaming of
+bandwidth — the mechanical chain to the watchdog's zero-resident tripwire.
+Knobs seen in copystat comments so far: VICTORY_ROOT_TAILS, VICTORY_CARD_WINDOWS_LATE.
+Open: identify what the giant 30-56MB/frame regions ARE (streaming buffers? upload
+staging?) and what retention/copy policy knobs reduce the churn.
