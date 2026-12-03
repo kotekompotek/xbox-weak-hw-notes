@@ -28,3 +28,16 @@ NEXT SESSION PRIORITIES:
 2. v2.1 shared-domain comparison vs v2.0 in-world (promised upstream).
 3. In-game input verification now possible (W/Escape attribution).
 4. If in-world: measure steady-state device-hang timing under v2.1.
+
+## boot-18 outcome (v2.1 + working input) — first in-world v2.1 measurement
+
+- Reached IN-WORLD rendering (city skyline, vegetation, night lights) — first
+  v2.1 boot to enter the world on this rig.
+- fps recovery best ever: 1.7 fps at entry → **3.9 fps within minutes**
+  (v2.0 boots needed 20+ min for similar).
+- Memory: committed ~11.7-12.0 GB, card 3493-3574/3403 (eviction active),
+  shared 2209-2725 MB — shared slightly lower than v2.0 at same phase.
+- ZERO E_OUTOFMEMORY compile refusals (warm library + v2.1).
+- Death: title crash (Breakpad) ~10 min in-world, not device hang — the same
+  crash-under-pressure mode as boot-14. Input was never tested in-world
+  (cutscene phase throughout).
