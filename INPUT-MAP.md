@@ -41,3 +41,24 @@ Enter/Esc/arrows survive because non-letter VKs pass through unchanged.
 Mouse clicks did NOT activate the corrupt-save menu's New Game (native mouse
 support does not extend to that menu). The corrupt-save menu is unreachable
 with letters dead — always clear crashed boots' autosaves before relaunch.
+
+## boot-24 wizard findings (2026-12-03)
+
+- **Keys-file keys are unreliable in the legal wizard**: the Enter/Down/Enter/Down sequence
+  sent via `VICTORY_KEYS_FILE` produced NO visible effect (focus stayed on checkbox 1).
+  The same file's Enter DID dismiss the earlier settings-error dialog instantly.
+  Interpretation: system dialogs (picker, error popups) read the keyboard device directly,
+  while the in-game wizard UI needs the pad path that keys-file keys reach poorly.
+- **keybd_event injection works in the wizard** (as in boot-18/20): one injected Enter
+  toggled checkbox 1; Up/Enter/Down/Enter injection sequence completed both checkboxes
+  and Подтвердить. Focus must be on the game window.
+- X button remains unreachable in boot-23/24 even via keys-file: no path from keyboard
+  to gamepad-only menu bindings exists on this no-hardware-pad machine.
+- INPUT_RECORD (`type Pads = [Option<PadState>; PADS]`) covers ONLY physical pad slots
+  0-3, NOT the fallback stand-in (device index PADS=4) — it can never diagnose the
+  fallback. Observed: all slots permanently empty (no physical hardware).
+- `first_pad` reads `pads[0]?` — None without physical hardware, so the scripted-keys
+  OR-into-first-pad path never runs either. Gamepad-only inputs are impossible without
+  physical hardware in the current Hydra build, except through whatever path the
+  wizard/picker keyboard reading provides (Enter/arrows/Esc natively).
+- `VICTORY_KBM_GTA` is default-ON (parse_default_on) — hydra_kbm_pad translation active.
