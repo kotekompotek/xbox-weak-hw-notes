@@ -1,4 +1,37 @@
 
+## 2026-12-03 evening — EVICTION BLIND SPOT + first BSOD + boot-29 isolation test LIVE
+
+Session arc (see SESSION-2026-12-03-EVICTION.md for detail):
+1. boot-26: FIRST save-load in project history (ViGEm X button passed corrupt-save
+   menu). Prologue-autosave load STALLED: texture queue +500/min, uploads flat 632 MB,
+   disk 0 MB/s, texture memory full, ZERO evictions ever. Watchdog death 09:02.
+2. KEY FINDING: VICTORY_SLOT_EVICT is opt-in, default OFF, Auto-Tune never sets it -
+   in every boot ever, textures could enter the card but never leave. Shared root
+   cause of both death modes. BCPack SSD cache also never active (env-var-only
+   activation, needs --set VICTORY_CACHE_DIR).
+3. boot-27 (pool 4608 + SLOT_EVICT + cache + workers2): ended in FIRST-EVER SYSTEM
+   BSOD 0x7e int3-in-kernel at 09:19, memory-stable phase, eviction never even
+   triggered. Cause undetermined (driver-level). Dump parsed, no module resolution.
+4. boot-28 (same, cache 20GB): survived past boot-26's death timer but fell into
+   PAGING LIVELOCK - commit 19.5GB, resident only 2GB of 8GB RAM, texture creation
+   frozen +4 copies in final 13 min, xmem churn 2261 views/10s with zero forward
+   progress. Killed at 11:06 after 38 min. INSIGHT: pool 4608 on 8GB box guarantees
+   thrashing; Auto-Tune's big-pool advice backfires without 46GB pagefile + more RAM.
+   Positive: cache warmed to 6.9GB dat, hits accelerating 1000->2000 in final minutes.
+5. boot-29 LIVE since 11:06: pool back to 1536 (boot-24's record config) + SLOT_EVICT
+   + warm cache + workers2 - the isolation test: does cache+eviction without the
+   huge pool let the prologue save load complete? Cache is WARM for first time ever.
+
+Published upstream: comments 7375355268 (eviction blind spot + activation bugs +
+BSOD warning). All input infrastructure proven and stable: ViGEmBus + vigemfeed.exe
+(file-driven, sticks supported), paddriveNN.sh timelines, keys-file still active.
+
+NEXT SESSION:
+1. boot-29 outcome: load-complete vs watchdog vs livelock - the decisive cache test.
+2. If load completes: FIRST EVER gameplay - gameplay-test.sh battery (sticks/camera).
+3. If livelock again: pool sweep or pagefile enlargement (ask user - 46GB per Hydra).
+4. Watch for maintainer replies to eviction findings in issue #36.
+
 ## 2026-12-03 boot-13 convergence MEASURED + second survival
 
 Survival reproduced (not a fluke). Warm library loaded=900 made=223, ZERO compile refusals vs 155 cold, frame recovery 4x faster (389ms in 25s vs 20+min). Library 76.8MB now. Intro cutscene playing in-world (camera on rails moving). Pascal ceilings documented: barycentrics + mesh pipeline refusals — terrain may never render on GTX 10xx regardless of memory. Input test inconclusive (cutscene not player-controlled). boot13-outcome.txt recorder live. Published: issue #36 comment 7363611717, BOOT13-CONVERGENCE.md.
