@@ -95,3 +95,20 @@ boot-30 fix attempt: VICTORY_SLOT_EVICT_PERCENT=65 (eviction fires BELOW the
 natural pin point, so the moment the card fills eviction starts recycling) +
 VICTORY_TEXTURE_ROOM_PERCENT=94 (line raised per upstream note). If eviction
 fires continuously we get the first-ever texture recycling on this card.
+
+## boot-30/31 verdicts + strategic pivot (11:47)
+
+- boot-30 (evict65+room94): FIRST eviction ever fired (11:30:37, 4 copies 3.9MB),
+  died 5s later NOT to watchdog: null-deref [null+0x48] at +0x508f303 in SIMD
+  quaternion scene-eval code - first-ever data-not-ready crash, arguably PROGRESS
+  (scene streamed fast enough to be evaluated). Published part4: comment 7376944302.
+- boot-31 (evict65, default room): eviction fired only 3x/19MB total, then stopped -
+  during load bursts EVERYTHING is referenced, nothing eligible to evict. Card blew
+  past budget to 3526, render-targets ballooned 503MB, commit exploded to 11.4GB,
+  texture uploads froze at 564, watchdog death +0x2279daa at 11:46. CONCLUSION:
+  eviction cannot save a load burst; it only helps steady-state gameplay.
+- Fundamental wall mapped: prologue-save load demands more than 2GB+8GB can hold
+  in one pass; admission deadlock is structural (reservations 924MB of 3403 budget).
+- STRATEGIC PIVOT boot-32: NEW-GAME path (boot-24's survivable 36-min profile)
+  + aligned eviction + warm cache (8GB). Save moved aside to force new-game flow.
+  Goal: reach actual gameplay for first-ever character control test.
