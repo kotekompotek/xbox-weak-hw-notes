@@ -1,0 +1,40 @@
+boot-13 convergence test — recorded Thu Dec  3 06:30:18     2026
+06:31:25 fps: 29.0 fps, 34.5 ms/frame (1.4 preparing: copies 0.9 ms 0.1 MB, textures 1.3 ms 0.5 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 7 draws/frame |  |  | host-made pipelines total: 0
+06:32:26 fps: 30.0 fps, 33.4 ms/frame (0.9 preparing: copies 0.0 ms 0.0 MB, textures 0.0 ms 0.0 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 1 draws/frame |  |  | host-made pipelines total: 0
+06:33:30 fps: 30.1 fps, 33.3 ms/frame (3.4 preparing: copies 2.3 ms 0.0 MB, textures 0.0 ms 4.8 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 10 draws/frame |  |  | host-made pipelines total: 0
+06:34:41 fps: 30.0 fps, 33.4 ms/frame (0.6 preparing: copies 0.1 ms 0.0 MB, textures 0.0 ms 0.4 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 9 draws/frame |  |  | host-made pipelines total: 0
+06:35:54 fps: 30.0 fps, 33.4 ms/frame (2.3 preparing: copies 0.4 ms 0.0 MB, textures 0.0 ms 0.5 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 9 draws/frame |  |  | host-made pipelines total: 0
+06:37:22 fps: 30.0 fps, 33.3 ms/frame (1.6 preparing: copies 0.3 ms 0.0 MB, textures 0.0 ms 0.5 MB; 0.0 on the GPU; 0.2 copying back 0.0 MB), 8 draws/frame |  |  | host-made pipelines total: 0
+06:38:34 fps: 29.7 fps, 33.7 ms/frame (3.9 preparing: copies 0.9 ms 0.0 MB, textures 0.0 ms 0.4 MB; 0.0 on the GPU; 0.1 copying back 0.0 MB), 8 draws/frame |  |  | host-made pipelines total: 0
+06:39:51 fps: 30.4 fps, 32.9 ms/frame (4.2 preparing: copies 0.9 ms 0.0 MB, textures 0.0 ms 0.4 MB; 0.0 on the GPU; 0.5 copying back 0.0 MB), 9 draws/frame |  |  | host-made pipelines total: 0
+06:41:00 fps: 30.0 fps, 33.3 ms/frame (0.6 preparing: copies 0.2 ms 0.0 MB, textures 0.0 ms 0.4 MB; 0.0 on the GPU; 0.0 copying back 0.0 MB), 9 draws/frame |  |  | host-made pipelines total: 0
+06:42:30 fps: 3.8 fps, 262.9 ms/frame (160.6 preparing: copies 41.8 ms 22.6 MB, textures 4.6 ms 24.4 MB; 65.0 on the GPU; 71.5 copying back 1.7 MB), 532 draws/frame |  |  | host-made pipelines total: 0
+06:43:59 fps: 4.3 fps, 230.1 ms/frame (134.2 preparing: copies 36.6 ms 21.5 MB, textures 4.5 ms 11.1 MB; 56.5 on the GPU; 63.5 copying back 0.8 MB), 362 draws/frame |  |  | host-made pipelines total: 0
+06:45:49 fps: 2.1 fps, 486.1 ms/frame (242.7 preparing: copies 83.1 ms 25.0 MB, textures 9.0 ms 52.1 MB; 38.7 on the GPU; 67.1 copying back 0.7 MB), 381 draws/frame |  |  | host-made pipelines total: 0
+06:47:56 fps: 3.5 fps, 286.8 ms/frame (151.1 preparing: copies 41.5 ms 22.1 MB, textures 2.1 ms 5.7 MB; 80.0 on the GPU; 54.5 copying back 0.7 MB), 386 draws/frame |  |  | host-made pipelines total: 0
+06:50:07 fps: 2.0 fps, 505.3 ms/frame (214.8 preparing: copies 95.5 ms 18.2 MB, textures 1.6 ms 9.1 MB; 199.5 on the GPU; 49.4 copying back 0.7 MB), 368 draws/frame |  |  | host-made pipelines total: 0
+06:52:06 fps: 3.0 fps, 331.2 ms/frame (184.7 preparing: copies 72.9 ms 23.7 MB, textures 1.3 ms 5.7 MB; 63.1 on the GPU; 62.5 copying back 0.7 MB), 375 draws/frame |  |  | host-made pipelines total: 0
+06:54:04 fps: 3.7 fps, 272.6 ms/frame (160.5 preparing: copies 48.4 ms 22.6 MB, textures 1.4 ms 6.2 MB; 62.5 on the GPU; 63.5 copying back 0.7 MB), 375 draws/frame |  |  | host-made pipelines total: 0
+06:56:09 fps: 3.3 fps, 306.8 ms/frame (223.8 preparing: copies 104.2 ms 24.6 MB, textures 5.0 ms 27.1 MB; 54.5 on the GPU; 64.3 copying back 0.7 MB), 371 draws/frame |  |  | host-made pipelines total: 0
+06:58:12 fps: 2.8 fps, 358.0 ms/frame (195.9 preparing: copies 67.8 ms 24.4 MB, textures 5.9 ms 28.6 MB; 52.4 on the GPU; 76.4 copying back 0.6 MB), 371 draws/frame |  |  | host-made pipelines total: 0
+07:00:27 fps: 3.2 fps, 310.3 ms/frame (204.8 preparing: copies 68.9 ms 19.2 MB, textures 4.2 ms 27.0 MB; 117.1 on the GPU; 60.1 copying back 0.6 MB), 361 draws/frame |  |  | host-made pipelines total: 0
+07:02:39 fps: 3.1 fps, 323.5 ms/frame (181.8 preparing: copies 64.2 ms 26.0 MB, textures 6.2 ms 29.4 MB; 59.9 on the GPU; 70.4 copying back 0.7 MB), 362 draws/frame |  |  | host-made pipelines total: 0
+07:04:38 fps: 0.6 fps, 1680.0 ms/frame (191.8 preparing: copies 42.6 ms 18.1 MB, textures 0.5 ms 3.9 MB; 51.5 on the GPU; 78.7 copying back 0.6 MB), 361 draws/frame |  |  | host-made pipelines total: 0
+07:06:57 fps: 3.9 fps, 258.5 ms/frame (151.0 preparing: copies 51.3 ms 21.3 MB, textures 5.8 ms 23.6 MB; 38.9 on the GPU; 57.6 copying back 0.5 MB), 361 draws/frame |  |  | host-made pipelines total: 0
+07:08:59 fps: 3.9 fps, 256.3 ms/frame (152.1 preparing: copies 56.9 ms 20.1 MB, textures 1.6 ms 6.4 MB; 52.7 on the GPU; 57.1 copying back 0.6 MB), 362 draws/frame |  |  | host-made pipelines total: 0
+07:11:00 fps: 3.7 fps, 273.4 ms/frame (158.1 preparing: copies 60.0 ms 19.0 MB, textures 5.8 ms 30.1 MB; 153.9 on the GPU; 60.0 copying back 0.6 MB), 362 draws/frame |  |  | host-made pipelines total: 0
+07:13:13 fps: 4.0 fps, 247.1 ms/frame (140.3 preparing: copies 44.7 ms 19.8 MB, textures 4.1 ms 27.0 MB; 183.0 on the GPU; 51.1 copying back 0.6 MB), 362 draws/frame |  |  | host-made pipelines total: 0
+07:15:20 fps: 4.6 fps, 216.0 ms/frame (147.7 preparing: copies 48.5 ms 20.5 MB, textures 3.9 ms 23.2 MB; 44.7 on the GPU; 58.6 copying back 0.6 MB), 361 draws/frame |  |  | host-made pipelines total: 0
+07:17:27 fps: 2.9 fps, 344.1 ms/frame (221.5 preparing: copies 51.3 ms 18.9 MB, textures 1.6 ms 8.1 MB; 207.2 on the GPU; 98.1 copying back 0.6 MB), 363 draws/frame |  |  | host-made pipelines total: 0
+07:19:56 fps: 2.7 fps, 371.0 ms/frame (168.1 preparing: copies 58.1 ms 16.9 MB, textures 7.1 ms 31.9 MB; 245.2 on the GPU; 67.6 copying back 0.6 MB), 361 draws/frame |  |  | host-made pipelines total: 0
+07:22:33 fps: 0.0 fps, 29646.6 ms/frame (6582.6 preparing: copies 1496.1 ms 22.3 MB, textures 87.3 ms 78.9 MB; 26863.3 on the GPU; 826.3 copying back 0.6 MB), 361 draws/frame |  |  | host-made pipelines total: 0
+07:24:52 fps: 1.4 fps, 705.4 ms/frame (308.7 preparing: copies 100.5 ms 18.7 MB, textures 1.5 ms 6.1 MB; 148.6 on the GPU; 63.8 copying back 0.6 MB), 363 draws/frame |  |  | host-made pipelines total: 0
+07:27:18 fps: 0.2 fps, 4376.3 ms/frame (811.4 preparing: copies 612.8 ms 18.4 MB, textures 0.6 ms 3.9 MB; 2007.5 on the GPU; 91.5 copying back 0.7 MB), 363 draws/frame |  |  | host-made pipelines total: 0
+07:29:52 fps: 2.8 fps, 356.2 ms/frame (215.3 preparing: copies 62.6 ms 19.3 MB, textures 2.7 ms 7.8 MB; 71.9 on the GPU; 72.4 copying back 0.6 MB), 361 draws/frame |  |  | host-made pipelines total: 0
+07:32:38 fps: 1.5 fps, 676.4 ms/frame (446.7 preparing: copies 254.9 ms 18.5 MB, textures 42.8 ms 47.7 MB; 188.4 on the GPU; 73.0 copying back 0.6 MB), 361 draws/frame |  |  | host-made pipelines total: 0
+07:35:05 fps: 2.8 fps, 353.2 ms/frame (208.3 preparing: copies 65.9 ms 18.3 MB, textures 4.4 ms 31.8 MB; 280.0 on the GPU; 62.5 copying back 0.6 MB), 362 draws/frame |  |  | host-made pipelines total: 0
+07:37:49 fps: 1.7 fps, 585.4 ms/frame (184.9 preparing: copies 64.6 ms 19.3 MB, textures 6.2 ms 23.3 MB; 331.9 on the GPU; 63.3 copying back 0.8 MB), 390 draws/frame |  |  | host-made pipelines total: 0
+07:40:31 fps: 1.6 fps, 606.7 ms/frame (242.2 preparing: copies 54.3 ms 19.1 MB, textures 1.3 ms 6.8 MB; 769.1 on the GPU; 69.2 copying back 0.7 MB), 391 draws/frame |  |  | host-made pipelines total: 0
+07:42:49 fps: 2.4 fps, 411.5 ms/frame (172.7 preparing: copies 55.2 ms 21.3 MB, textures 9.8 ms 31.7 MB; 208.1 on the GPU; 59.1 copying back 0.7 MB), 391 draws/frame |  |  | host-made pipelines total: 0
+
+=== PROCESS ENDED at Thu Dec  3 07:43:51     2026 ===

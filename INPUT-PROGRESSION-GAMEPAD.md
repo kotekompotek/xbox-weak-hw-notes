@@ -67,3 +67,22 @@ async-key state. Do not tap keys faster than a frame.
 - Brute-force approach: with boundary-idempotent arrow spam + toggle/confirm
   cycles, the wizard is an absorbing-state random walk — it completes
   eventually without supervision. Script: wizard-bruteforce.ps1.
+
+## boot-17 empirical matrix (wizard checkboxes — all FAILED via keybd_event)
+
+| method | result |
+|---|---|
+| Enter/A short (600-800ms) | no toggle |
+| Enter/A long (2500ms) | no toggle |
+| dpad-right (single, verified position) | no toggle in 20+ attempts; ONE unexplained success early |
+| mouse click at checkbox coords | nothing (native mouse is F1-menu only) |
+| brute-force 12 cycles up×4/right/down/right/down/enter | zero net progress |
+| right-stick scroll then right | no toggle |
+
+Navigation (arrows) and menu selection movement work reliably — input
+reaches the game. Checkbox activation specifically does not. Open
+hypotheses: (a) keybd_event-injected input is filtered for activation-type
+events; (b) gamepad-device enumeration anomaly in v2.1 (kind=0x10 callback
+with devices=0 eight seconds into boot); (c) an unknown game-logic gate.
+Resolution path: physical keyboard test — if physical input toggles,
+the injection path is at fault; if not, it is a translation-layer defect.
