@@ -26,3 +26,12 @@ have lost most of this.
 Visual state: opening scene rendering at 632 draws/frame, fps recovering
 through 2.6 and climbing. Vegetation renders over the coastal terrain;
 sparse because WORLD_DIST_SCALE=0.2.
+
+## Final outcome: steady-state device hang (new death mode)
+
+boot-13 ran in-world ~7-9 minutes at ~3 fps, then the device hung — distinct
+from the loading wall. Commit had grown 7.6→12.1 GB during in-world
+streaming; shared domain still under budget; no allocation failure logged —
+the GPU simply stopped responding under sustained paging. Three-stage arc:
+loading wall (crossed by config) → compile refusals (crossed by convergence)
+→ steady-state device hang (the remaining frontier, fundamentally physical).
