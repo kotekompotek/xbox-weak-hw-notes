@@ -44,3 +44,25 @@ driver — nvlddmkm, ViGEmBus/xusb22, or kernel memory manager paths.
 boot-28 = identical config with cache raised to 20 GB (C: had 26 GB free
 after the reboot cleanup). Reproducibility test: same-spot crash =>
 config-caused, bisect; clean run => one-off.
+
+## boot-28 live analysis (10:28-launch, still alive at 11:01 - already past boot-26's load-death timer)
+
+- Save-load path: no corrupt-save menu this time (save intact); loading arts
+  persist into deep streaming - the prologue load happens behind the art rotation.
+- Texture index-upload counter flat at 418 MB from ~10:49, queue 9484 waiting -
+  BUT unlike boot-26 this is not a pipeline freeze: xmem view activity 2261/10s
+  (10x boot-26's rate), cache write counter cumulative 51 GB at 10:57 (ring
+  churn - hits 1000 but only 107 MiB served; sequential first-pass load has
+  hit rate ~zero by construction, value comes on replays/re-requests).
+- HDD read rate literally 0 MB/s at 10:58 while cache writes continue -
+  data being served from memory-mapped archive pages already resident/standby,
+  or cache-ring re-churn of the same blocks. Process committed 19.5 GB (!),
+  resident only 2 GB, RAM free 347 MB - the machine is deep in paging.
+- KEY INSIGHT: pool 4608 on an 8 GB box guarantees thrashing. The Auto-Tune
+  value is tuned for "console-like" memory but here every decode fault may
+  page to disk. A smaller-pool/residency-favoring experiment is queued as a
+  future boot: streaming throughput on this machine may be paging-bound,
+  not decode-bound or HDD-bound.
+- Eviction: never triggered so far (card flat at 2352/3403 = 69% < 85% line).
+  Texture-block-level fullness vs card-percent trigger mismatch noted in
+  upstream comment 7375355268.
