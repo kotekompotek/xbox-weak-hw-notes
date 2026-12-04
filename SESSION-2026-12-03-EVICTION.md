@@ -313,3 +313,13 @@ NEXT TESTS: longer walk tests, animals/AI observation, whether prologue mission 
 - boot-40 final metrics: card 3798/3403 stable, uploads 5011MB delivered, queue drained 17k->13.5k, cache 16.2GB. ZERO deaths — uptime 70min+ in-world.
 - fps: 2.0 in-world, 13-14 in menus. Expect in-world fps to rise if/when streaming queue fully empties.
 - NEXT SESSION PRIORITIES: (1) observe fps after queue empties; (2) definitive locomotion test with repeated short LS_UP holds (5x LS_UP 2 with gaps); (3) city path with EDGE_MAX=128; (4) watch issue #36 for maintainer response to part-8 smoking gun.
+
+## 09:05 — boot-40 DEATH ANALYSIS + TDR fix staged (REBOOT NEEDED)
+
+boot-40 died 08:40:50 UTC after 75min uptime (~68min in-world): DXGI_ERROR_DEVICE_HUNG 0x887A0006. NOT the watchdog int3 — a driver-level device loss.
+EVIDENCE for TDR mechanism: Windows System event log shows nvlddmkm events at 13:40:48+49 local (=08:40 UTC) — exactly at death. In-world frame times were 500-1058ms; Windows default TdrDelay=2s. Any frame+upload spike past 2s => device reset. No TDR keys existed (defaults).
+FIX STAGED: TdrDelay=30 written to HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers. NEEDS REBOOT to take effect.
+Also note: queue re-grew 13.5k->15.5k before death (new streaming demand — possibly world dynamics or movement).
+
+boot-41 prepared: exact boot-40 replica (proven prologue-path config). bringup41.sh truncates padkeys.txt FIRST then starts feeder once then boot. Test goal: if TDR was the killer, boot-41 survives in-world indefinitely => long-session fps observation + locomotion tests become possible.
+THEN: city-path EDGE_MAX=128 experiment as boot-42.
