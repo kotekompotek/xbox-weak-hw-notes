@@ -423,3 +423,27 @@ NEXT: attempt display-driver restart (pnputil) to activate TdrDelay WITHOUT full
 (reboot kills the Devin session itself). If fails - user reboot required.
 CRITICAL DATA POINT: card reading hit 3811MB on a 2GB card = driver paging heavily to shared
 memory; paging stalls are the TDR trigger, not frame time (frames were 300-365ms << 2s).
+
+## 12:30 — boot-45 IN FLIGHT: TDR-fix test + warm cache, full automation deployed
+
+12:11 boot-45 launched (saves held out, config = boot-44 exact). GTX1050 driver restarted at 12:1x
+via Disable/Enable-PnpDevice (Optimus laptop: display on Intel = safe, no blank) — TdrDelay=30
+should now be ACTIVE (verify: survival past 50min in city grind = fix works).
+12:27 picker passed manually. NOTE: timed auto-A presses (12:20-22) did NOT pass picker even with
+feeder alive - picker input acceptance starts late; manual press at 12:27 worked. Automation
+lesson: picker A-presses need to start ~12+min in or repeat longer.
+Cache WARM: 18892MB decoded persisted - burst should be faster than boot-44.
+
+AUTOMATION RUNNING (survives context loss):
+- autodrive45.sh: screenshots every 4min to D:\6PORT\shots45\tHHMM.png + death detection
+  (writes VICTORY DEAD + log tail to autodrive45.log)
+- wizwatch.ps1: FIXED sequence (A,UP,A,UP,A,DOWN,DOWN,A) auto-passes wizard on purple detect
+- sample45.sh: CSV sampler
+- vigemfeed: append-only padkeys.txt, NEVER `>` truncate, NEVER restart feeder
+
+NEXT SESSION CHECKLIST:
+1. Read D:\6PORT\autodrive45.log + sample45.csv + shots45\ - did it reach city gameplay?
+2. If TDR death again: driver-restart didn't activate TdrDelay -> full reboot truly required
+3. If alive in city: fps/locomotion tests, visual verification per goal
+4. THEN: diag-build profiling (D:\6PORT\hydra\target\diag\victory.exe, VICTORY_GPU_TIMING) -
+   the CPU-wall measurement for any 24fps path
