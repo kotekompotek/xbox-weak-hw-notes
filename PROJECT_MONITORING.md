@@ -244,3 +244,9 @@ boot-24 memory data: card usage +42MB/min monotonic, died 319MB over budget.
 3. Эксперимент VICTORY_WIDE_THREADS=2 vs 3 — ребаланс ядер на 4-core
 4. Ответ на вопрос write-watch от мейнтейнеров — следить за issue #36
 5. Порт патчей Kelvaroq: warmup-replay баг (12→2158 recipes у них) — искать аналог в hydra crates/victory-gpu/src/pipeline/library.rs (fn warm() line 694)
+
+### 17:18 UTC — boot-49 attempt 4 ЖИВ в реальной сцене (702 draws):
+- 2.5fps 398ms/кадр: copies 73.5ms/37MB, tex 2.3ms, GPU 39.7ms, copyback 141.8ms — copyback весит как copies!
+- Анатомия городских кадров boot-46 (1273 кадра): медиана 600мс = copies 11.5% + прочий prep 33% + gpu 15% + неучтённое 40%
+- attempts умирают от TDR каждые 20-25мин; A-loops армированы до ~18:00
+- Для 24fps нужен кадр 41.6мс — разрыв 10-15x; каждый компонент требует радикального сокращения
