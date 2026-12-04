@@ -447,3 +447,14 @@ NEXT SESSION CHECKLIST:
 3. If alive in city: fps/locomotion tests, visual verification per goal
 4. THEN: diag-build profiling (D:\6PORT\hydra\target\diag\victory.exe, VICTORY_GPU_TIMING) -
    the CPU-wall measurement for any 24fps path
+
+## 12:40 — boot-45 DEAD 12:36: TDR AGAIN (nvlddmkm 153 at 17:34:34). DRIVER RESTART DOES NOT WORK.
+
+TdrDelay=30 confirmed in registry but TDR still fired at default 2s - dxgkrnl reads
+GraphicsDrivers keys ONLY AT SYSTEM BOOT, not on device restart. FULL REBOOT IS MANDATORY.
+boot-45 positives before death: warm cache halves time-to-cinematic (22min vs 40+),
+wizard never appeared (legal acceptance persists in profile - one-time only),
+4.0fps in cinematic (vs 2.7-3.1 cold). All automation validated except picker timing.
+DEATH PATTERN: not total-pressure-dependent (died at card 3226 < boot-44's 3811) -
+instantaneous paging bursts stall GPU 2s+. Lowering memory pressure may reduce frequency
+but only TdrDelay=30 eliminates the class. USER ASKED TO REBOOT.
