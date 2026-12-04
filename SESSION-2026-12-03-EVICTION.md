@@ -226,3 +226,15 @@ fires continuously we get the first-ever texture recycling on this card.
 - boot-36 PREPARED: exact boot-34 world-completing config (EDGE_MAX=256 room100 evict65) but
   pool raised 1536->3072 (one variable change, enabled by commit headroom)
 - bringup36.sh starts feeder+boot+sampler in one shot
+
+## 2026-12-04 boot-36 IN-WORLD SUCCESS (03:55 UTC) - surviving
+- pagefile final: 52GB fixed C: only (GTA5 Enhanced deleted 96GB), commit limit 59.8GB
+- boot-36 (pid was 7264): boot-34 config + pool 3072. IN WORLD since ~03:33, ALIVE at 03:55+
+  (22+ min in-world, past all non-boot24 records). Scene: night city -> day palms w/ skyscrapers,
+  streaming slowly filling detail. fps 1-2.4, commit stable ~12.8GB of 60, card pinned 4066 over
+  budget BUT no death - paging absorbed by 52GB pagefile, machine NOT livelocking anymore.
+- KEY: uploads trickle nonzero (600+MB), cache writes +2GB/10min (decode active), queue ~15k
+  oscillates. Equilibrium: slow but FLOWING. boot-34 died at 3min in-world; boot-36 at 22+min.
+- input chain verified post-reboot: XInput slot0 result=0, packets advance on commands
+- HYPOTHESIS: cinematic is streaming-gated - ends when enough world loaded. Let it ride.
+- paddrive NOT needed - feeding manually: echo "START" >> /d/6PORT/padkeys.txt etc.
