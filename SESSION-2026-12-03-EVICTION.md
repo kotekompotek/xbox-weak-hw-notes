@@ -238,3 +238,22 @@ fires continuously we get the first-ever texture recycling on this card.
 - input chain verified post-reboot: XInput slot0 result=0, packets advance on commands
 - HYPOTHESIS: cinematic is streaming-gated - ends when enough world loaded. Let it ride.
 - paddrive NOT needed - feeding manually: echo "START" >> /d/6PORT/padkeys.txt etc.
+
+## 2026-12-04 boot-40 handoff (05:20 UTC) - READ FIRST AFTER COMPACTION
+### Today established (boots 36-39):
+- pagefile 52GB fixed on C: (GTA5 Enhanced deleted) -> memory-exhaustion death ELIMINATED
+- boot-36 config is PROVEN BEST: EDGE_MAX=256 room100 evict65 pool3072 cache-warm FSR0 world-dist0.2
+- boot-36: 22+min in-world alive. boot-38: same, stuck-equilibrium confirmed reproducible
+- boot-39: SAVE PATH breakthrough - restored saves from /d/6PORT/saves-backup, prologue savanna
+  area LOADED AND RENDERING at 2.9fps golden-hour (never before). Same texture deadlock at ~10min
+- account picker needs ONE manual A: echo "A" >> /d/6PORT/padkeys.txt when "ВЫБОР УЧЕТНОЙ ЗАПИСИ"
+  screen appears (~5min in). LS_UP 5 test: no movement response (still cinematic/loading state)
+- vigemfeed RESTARTED 05:09 with truncated padkeys.txt (backlog cleared) - instant response now
+- part6 pub: 7400956062 (RT scissors + TARGETS_MB=0 trap). part7 pub: 7402218324 (eviction pinning
+  evidence 0-vs-14148 + VICTORY_SLOT_EVICT_AGGRESSIVE proposal). no maintainer replies yet
+### boot-40 running (pid 12020, launched 05:19): EVICT_PERCENT=40 aggressive churn test
+- hypothesis: 2594/16742 idle textures ARE evictable but passes yield 0-10MB. Constant firing at
+  40% trigger might create real flow. If magnitudes stay tiny -> pinning confirmed absolute,
+  upstream fix is the only path. Watch: eviction MB/pass magnitudes in log, uploads progression
+- next decisions: if boot-40 deadlocks same way, remaining levers exhausted - all upstream.
+  Session notes fully in this file. Monitor sample40.csv columns as before
