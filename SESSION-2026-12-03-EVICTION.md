@@ -271,3 +271,11 @@ fires continuously we get the first-ever texture recycling on this card.
   3) boot-40.sh retest (evict40) OR wait for upstream response to part7 SLOT_EVICT_AGGRESSIVE
   proposal - it's the real fix 4) account picker needs manual: echo "A" >> /d/6PORT/padkeys.txt
   5) watch for maintainer replies to parts 5-7: gh api repos/ToLIManl/VIctory-Hydra/issues/36/comments
+
+## 2026-12-04 boot-40 eviction-40 test (post-reboot)
+
+- Reboot cleared ViGEm zombie: slots all 1167-clean, feeder pid 7324 started ONCE, slot0 registered, packets incrementing. RULE CONFIRMED: never restart feeder.
+- boot-40 launched 07:25 UTC: boot-36 replica + VICTORY_SLOT_EVICT_PERCENT=40.
+- Picker passed 07:32 (A press). Save path reproduced the golden savanna prologue scene.
+- 07:53: uploads 742MB and RISING — meaningfully past boot-39's freeze at 479MB. Queue high but fluctuating 16.6-17.2k, not frozen. 740 draws, 2.4fps.
+- Preliminary read: eviction-40 MIGHT be marginally helping throughput, but sample size 1; the pinning problem (index-slot check) logically unaffected by trigger depth. If pipeline deadlocks again at same equilibrium -> trigger depth irrelevant, definitive answer.
