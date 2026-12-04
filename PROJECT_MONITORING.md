@@ -277,3 +277,11 @@ write-watch есть, но 38MB/кадр копируется. Либо движ
 - Пайплайны компилируются АСИНХРОННО с дропом при первом бинде — "dropped 699/748 draws" в fps-строке это КОМПИЛЯЦИЯ, а не стриминг! Частичная картинка = pipeline drops + mip-256
 - Подготовлен эксперимент: PIPELINE_WORKERS 2→4 (дефолт 5!) + VICTORY_LIBRARY_SHARDS=6 в boot49.sh — вступит при следующем автoрестарте, замер time-to-world
 - Фидер: git-bash nohup молча убивает; рабочий путь = persistent shell session. Верификация = STATE стика в холде, не packet deltas
+
+### 18:42 UTC — конфиг-эксперимент в полёте
+- attempt 6 умер от TDR за 11мин (чёрный экран был предсмертным состоянием); attempt 7 = первый с WORKERS=4+SHARDS=6, умер от TDR за 4.6мин до пикера
+- attempt 8 запущен 18:37:46 с shards=6 подтверждёнными в логе — замер латентности пикера/мира идёт
+- ВАЖНО: diag == release кодогенерация + diagnostics feature (memory map 370мс периодически — единственный оверхед)
+- Логи теперь ротируются per-attempt (hydra-boot49-HHMM-rot.log) — измерительная непрерывность восстановлена
+- Копии: watch PAGE=64KB с 16 частями по 4KB, гранулярность трекинга точная — amplification не подтверждён на уровне трекера
+- Открыто: куда уходит copyback 100-140мс — compare на GPU, fetch scattered pieces; page-fault счётчик процесс-wide (не copyback-специфичен)
