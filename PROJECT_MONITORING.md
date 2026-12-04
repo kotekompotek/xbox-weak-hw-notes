@@ -212,3 +212,35 @@ boot-24 memory data: card usage +42MB/min monotonic, died 319MB over budget.
 4. Патчи Kelvaroq (96 штук в D:\6PORT\mirrors\kelvaroq\native\patches) — требуют ручного портирования, кодовые базы разошлись
 
 ### Статус тейкдаунов: stellarr-studio/kelvaroq и trustno1-coder/VIctory-NVIDIA мертвы; зеркала склонированы в D:\6PORT\mirrors\
+
+### Анатомия кадра из fps-строк (декодировано 2026-12-04):
+Формат: `X fps, Y ms/frame (P preparing: copies C ms M MB, textures T ms M MB; G on the GPU; CB copying back M MB)`
+- Бёрст (boot-47): 5497мс кадр = 249 preparing (copies 100ms/42MB) + 1.7 GPU + 82 copyback + **~5150мс НЕУЧТЁННОГО**
+- Неучтённое = исполнение тайтла + ожидание вне submit-инструментации
+- Мировой профиль парадокс: title-main < 5% ядра, слой ~570 core-s/300s — тайтл ЖДЁТ слой, а не наоборот
+- WIDE_REFRESH уже ON по умолчанию (>=4 cpu); TEX_REF_BUDGET_MS=4мс дефолт
+- Комментарий кода: 60 копий за submission, 45-50мс/кадр на референс-железе — у нас в разы хуже
+- ВЫВОД: узкое место — сама архитектура shadow-copy refresh, читающая грязные страницы тайтла через ядро. 24fps потребовал бы кадр 41мс — нужен прорыв в механизме трекинга (write-watch?) а не тюнинг
+
+## СНAPSHOT ДЛЯ ПРОДОЛЖЕНИЯ (2026-12-04 ~17:00 UTC)
+
+### Что запущено сейчас:
+- boot-49 attempt 3 (diag build + VICTORY_VRAM_BUDGET_MB=1800, сейвы пролога) — пикер пройден автоматикой, грузится в мир
+- autoboot wrapper перезапускает при смерти; sampler sample49.csv; autodrive49 скриншоты
+- A-loop жмёт A каждые 30с в течение 20мин (пройдёт пикер при рестартах)
+
+### ЗАВЕРШЁННЫЕ ПРОРЫВЫ ЭТОГО ЦИКЛА:
+1. ПЕРВЫЕ CPU-ПРОФИЛИ захвачены (prof-burst.txt, prof-world.txt в D:\6PORT) — методология работает
+2. Измерено: слой трансляции жрёт ~570 core-s/300s в мире (submit 45% ядра, wide-refresh 204s, relay 59s, list ~170s) — title-main задушен (<5%)
+3. Опубликовано upstream: часть-12 с полным разбором — https://github.com/ToLIManl/VIctory-Hydra/issues/36#issuecomment-7418207718
+4. Анатомия fps-строки декодирована: бёрст-кадр 5497мс = только ~350мс учтено (copies/textures/GPU/copyback), 94% — тайтл ждёт + неучтённое kernel-время
+5. Hydra уже использует write-watch для dirty-tracking (shadow.rs) — не blind scan
+6. Release build не содержит VICTORY_PROFILE (feature-gated diagnostics); diag build НЕ медленнее релиза в бёрсте — бёрст тяжёл сам по себе
+7. Kelvaroq зеркало спасено в D:\6PORT\mirrors\kelvaroq (2129 строк FINDINGS, 96 патчей) до тейкдауна
+
+### СЛЕДУЮЩИЕ ШАГИ (приоритет):
+1. Когда boot-49 дойдёт до мира: снять fps-строки В ГЕЙМПЛЕЕ (не меню) — первая честная анатомия игрового кадра. Скриншоты capwin — проверить мир глазами
+2. Перезагрузка для TdrDelay=30 всё ещё нужна (TDR убивает попытки каждые 20-60мин; nvlddmkm 153 в 16:32 и 16:52)
+3. Эксперимент VICTORY_WIDE_THREADS=2 vs 3 — ребаланс ядер на 4-core
+4. Ответ на вопрос write-watch от мейнтейнеров — следить за issue #36
+5. Порт патчей Kelvaroq: warmup-replay баг (12→2158 recipes у них) — искать аналог в hydra crates/victory-gpu/src/pipeline/library.rs (fn warm() line 694)
