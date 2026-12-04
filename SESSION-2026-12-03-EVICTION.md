@@ -494,3 +494,27 @@ NEXT-SESSION: read autodrive46.log/shots46 for outcome; if dead check exact deat
 
 ## 13:59 - boot-46 past 75min = LONGEST SESSION IN PROJECT HISTORY. VRAM_BUDGET_MB=1800 proven TDR mitigation. Publish upstream next session.
 
+
+## 15:40 — boot-47 PROFILING boot in flight + KELVAROQ MIRROR SECURED (major intel)
+
+boot-46 ended intentionally at 2h20min uptime (record, proof complete). boot-47 15:08:
+diag build + VICTORY_PROFILE=600,900,25,mid.txt;1020,1320,25,world.txt + CPU_LOG=1,
+VRAM_BUDGET=1800 config, SAVE-LOAD path (saves restored - note: new-game boot DELETES
+player save folders, held copies essential). Picker passed ~15:30, loading now.
+
+LANDSCAPE (portwatch-vi tracker.json, banked to D:\6PORT\tracker-portwatch.json):
+- Leaders all run 9800X3D+64GB+12-16GB VRAM: Belobug 22fps RX9070XT, VIctory-NVIDIA 20fps
+  RTX5070, AvatarManz 16fps 7900XTX. ZETTROX furthest public story (Gone Fishing, first
+  gun kill). NotNozy claims 80% story (private). Kelvaroq: prologue 10fps, GPL-3.0.
+- UNANIMOUS BOTTLENECK: "CPU submission and synchronization" = same wall I measured.
+- stellarr-studio/kelvaroq and trustno1-coder/VIctory-NVIDIA both TAKEN DOWN already.
+- MIRROR SECURED: D:\6PORT\mirrors\kelvaroq (iamdarshg clone, full source+96 patches+FINDINGS.md)
+  - 96-patch series: frame-pacing, submission-refresh, texture-no-wait, pipeline-wait,
+    warmup-replay (shader-compile-in-frame fix: 1176 compiles -> single digits),
+    host-ram-floor, split-card-and-host-room, mount-containment
+  - FINDINGS.md = 88 sections of deep layer engineering. KEY quote: menu frame cost was
+    synchronous shader compilation 39% + waiting; GPU not bottleneck, disk not bottleneck.
+  - victory-gpu profiler (VICTORY_PROFILE_OUT/HZ/flamegraphs) is THEIR addition, not in Hydra.
+  - Codebases diverged: patches need manual porting, concepts directly transferable.
+  - 0x887A0005 DEVICE_REMOVED without TDR: use VICTORY_D3D12_DRED for faulting VA.
+  - breakpad context carries mission/state/frame/streaming counts - read before chasing membugs.
