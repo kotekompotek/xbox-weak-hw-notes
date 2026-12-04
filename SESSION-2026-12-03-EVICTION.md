@@ -458,3 +458,17 @@ wizard never appeared (legal acceptance persists in profile - one-time only),
 DEATH PATTERN: not total-pressure-dependent (died at card 3226 < boot-44's 3811) -
 instantaneous paging bursts stall GPU 2s+. Lowering memory pressure may reduce frequency
 but only TdrDelay=30 eliminates the class. USER ASKED TO REBOOT.
+
+## 12:45 — boot-46 IN FLIGHT: VRAM-discipline TDR-avoidance experiment
+
+NEW LEVER FOUND: VICTORY_VRAM_BUDGET_MB (host.rs) - caps the card memory budget. Default was
+3403 (VRAM+shared heuristic) = guaranteed driver paging on the 2GB card. boot-46 sets 1800MB -
+inside real VRAM, driver never pages, paging stalls (the TDR trigger) should vanish.
+Cost: tighter texture memory - but eviction works now. Everything else = boot-45 config.
+Automation: autodrive46 (shots+death log), picker A-presses at min 9-11 AND 15-17 (boot-45
+lesson: early presses don't land), wizwatch armed (unused - wizard one-time).
+OUTCOMES TO READ NEXT SESSION:
+- If boot-46 survives past 75min in city grind: paging-discipline avoids TDR EVEN WITHOUT reboot
+  -> huge operational lever, publish upstream immediately
+- If TDR death again: memory discipline insufficient -> reboot-only path confirmed
+- If streaming deadlock returns at 1800 budget: eviction can't cycle fast enough -> document
