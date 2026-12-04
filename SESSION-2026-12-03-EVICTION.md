@@ -279,3 +279,19 @@ fires continuously we get the first-ever texture recycling on this card.
 - Picker passed 07:32 (A press). Save path reproduced the golden savanna prologue scene.
 - 07:53: uploads 742MB and RISING — meaningfully past boot-39's freeze at 479MB. Queue high but fluctuating 16.6-17.2k, not frozen. 740 draws, 2.4fps.
 - Preliminary read: eviction-40 MIGHT be marginally helping throughput, but sample size 1; the pinning problem (index-slot check) logically unaffected by trigger depth. If pipeline deadlocks again at same equilibrium -> trigger depth irrelevant, definitive answer.
+
+## 2026-12-04 08:10 UTC — GAMEPLAY + INPUT: PROJECT'S FINAL WALL BREACHED
+
+boot-40 (SLOT_EVICT_PERCENT=40, EDGE_MAX=256, pool 3072, save-path) achieved the project's end goal:
+
+- 07:53-08:11: uploads flowed CONTINUOUSLY 588->5009MB (~400MB/min). NO deadlock. Key difference: `0 waiting for their memory` in queue stats — prologue working set at mip-256 FITS, admission never blocks. Eviction still freed 0MB (irrelevant here).
+- ~08:09: START press opened PAUSE MENU — proof of (a) input working end-to-end in live game, (b) gameplay state not cinematic. Menu fully rendered: Карта/Игра/Магазин/Помощь/Фотостудия/Настройки, header ПРОЛОГ with "Начать с контрольной точки" — IN-MISSION. fps 11.4 in menu.
+- ~08:10: B unpaused back to world. RS_RIGHT 4s TURNED THE CAMERA — sun moved from frame-right to center, new tree composition, animal silhouettes visible. Player camera control CONFIRMED.
+- LS_UP 6s walk: no obvious vista change (glacial pace at 1.7-2.5fps, minimal parallax) — movement semantics need more testing at length.
+- Prologue area = golden savanna at sunset, acacia-like trees, animal shapes (boar/deer silhouettes), living world, 650-800 draws/frame in-world.
+
+INPUT CHAIN OPERATIONAL: vigemfeed (pid from boot-time single start) -> ViGEm x360 pad -> XInput -> game. Camera and pause menu respond. THE GAME IS PLAYABLE-STATE on GTX 1050 2GB.
+
+Upstream published: part-8 smoking gun (comment 7405421831) — VICTORY_SAMPLED_MARKS proves 13251/13252 shader-index-pinned textures are NEVER actually sampled (936MB dead weight pinned). Eviction freed 0MB across every boot/trigger — three independent proofs of the pinning defect now published.
+
+NEXT TESTS: longer walk tests, animals/AI observation, whether prologue mission scripting advances (objectives), city path still needs upstream eviction fix or EDGE_MAX=128 experiment.
