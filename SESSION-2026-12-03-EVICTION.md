@@ -488,3 +488,6 @@ VRAM_BUDGET_MB=1800 transformative stability: memory pressure constant, eviction
 (1-3 copies/sweep observed). Uploads still flowing (1772MB). If survives to 13:57+ (boot-40's
 75min record), memory discipline = proven TDR mitigation. Even partial extension is publishable.
 NEXT-SESSION: read autodrive46.log/shots46 for outcome; if dead check exact death minute vs 50/75.
+
+## 13:43 - boot-46 61MIN ALIVE: boot-44 death zone (50min) cleared decisively. VRAM-discipline works.
+
