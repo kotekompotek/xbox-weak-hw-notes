@@ -394,3 +394,15 @@ RULES: (1) NEVER write padkeys.txt with `>` — always `>>` append. (2) wizwatch
 is correct. (3) Lines without hold duration parse fine (default 0.25s) — wizwatch was innocent.
 
 boot-44 11:33: picker passed, new-game loading art up. City burst beginning.
+
+## 11:46 — boot-44 CITY: NO DEADLOCK - streaming flows through the wall zone
+
+Wizard passed manually 11:32 (correct sequence documented: focus box2->A, UP->A check both boxes,
+DOWN DOWN to confirm, A). wizwatch sequence was wrong for this layout - toggled box1 repeatedly.
+
+CITY BURST with working eviction (SAMPLED_EVICT): card hit wall 3270-3764 vs budget 3403 at 11:37,
+queue peaked 13575 textures. HISTORICAL PATTERN = hard freeze here. INSTEAD: uploads flow
+continuously 635->944MB in 9min, queue drains in waves (12k->8k oscillation), cache grows fast.
+evicted=0 so far - flow comes without eviction events, meaning the old deadlock was the
+PINNING itself: textures no longer pinned-by-index are simply never blocking admission.
+The freeze is gone. Grind is slow (CPU 100%, committed 12GB) but moving.
