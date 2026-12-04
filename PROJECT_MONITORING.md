@@ -175,3 +175,40 @@ FIRST: check screen — if wizard incomplete, finish manually (Enter/Down/Down/E
 injection, focus window). Then WAIT for death and grep hydra-boot25.log for
 dred/fault/removed — the faulting allocation address names the failing class.
 boot-24 memory data: card usage +42MB/min monotonic, died 319MB over budget.
+
+## 2026-12-04 вечер — ПЕРВЫЕ CPU-ПРОФИЛИ (прорыв измерений)
+
+### Методология (работает!)
+- Диаг-билд `D:\6PORT\hydra\target\diag\victory.exe` поддерживает `VICTORY_PROFILE=<from_s>,<to_s>,<ms>,<file>[;...]` — сэмплирует стеки 28 самых занятых потоков, пишет В КОНЦЕ окна.
+- Профиль НЕ медленнее релиза: бёрст тяжёл сам по себе в обоих билдах (5.5s/кадр в бёрсте — норма для обоих).
+- Окна должны ЗАВЕРШАТЬСЯ до смерти процесса: boot-47 потерял профиль за 27с до записи. Делать окна короткими и ранними.
+- Формат: `thread <tid> <entry> <cpu_ms> <samples> <name>`, `stack <tid> <phase> <count> <innermost>;<caller>;...`
+- boot-49 захватил ОБА окна: prof-burst.txt (480-660s), prof-world.txt (900-1200s, 4.4MB, rounds 3486).
+
+### Мировой профиль (prof-world.txt) — КТО ЖРЁТ CPU за 300с окна:
+- victory-submit: 136с (45% ядра!) — подготовка командных листов, у них на референс-железе тоже 50-54мс из 57мс кадра
+- victory-wide-0/1/2: 83+61+60 = 204с — параллельные воркеры shadow-memory refresh passes!
+- victory-relay: 59с
+- victory-list-0..7: ~170с суммарно
+- Слой суммарно: ~570 core-секунд из 300с окна — почти 2 физических ядра чистого оверхеда на 4-ядерном i5-8300H
+- title-main даже не в топ-10 по cpu — игра задушена оверхедом слоя
+
+### Бёрстовый профиль (prof-burst.txt):
+- title-main: 74с cpu из 180с (41% ядра) — в бёрсте игра сама работает
+- hottest title offsets: +0x221c3c2 (19946 сэмплов) — область watchdog-таймера тайтла (по Kelvaroq: frame-time reporter 0x2215xxx), т.е. тайтл в основном ЖДЁТ внутри себя
+- victory-submit: 17.4с — уже второй
+
+### Ключевые факты из кода (shadow.rs):
+- victory-wide-N = воркеры refresh-проходов dirty-memory tracking. Дефолт: 3/8 логических процессоров (у нас 3 из 8)
+- VICTORY_WIDE_THREADS=<n> 1-32 — РЫЧАГ
+- Весь спиннинг ВЫКЛЮЧЕН по умолчанию (VICTORY_WIDE_SPIN=0, VICTORY_PASSES_HOT=0, VICTORY_WAIT_SPIN=0) — потому и жгут реальную работу, не спин
+- Комментарий разработчиков: на RTX4090/7950X3D longest frame 525→145ms от PASSES_HOT=1 — но там 16+ ядер, у нас обратная ситуация
+- Сама стоимость refresh — сканирование shadow-памяти на грязные страницы. Это и есть CPU-стена.
+
+### Гипотезы оптимизации (приоритет):
+1. Стоимость refresh-проходов пропорциональна сканируемой памяти — сокращение working set = прямое ускорение
+2. Ребаланс потоков: wide=3 крадут ядра у title-main; возможно wide=2 лучше на 4-core
+3. victory-submit 45% — сериализация подготовки списков; патчи Kelvaroq про submission/refresh напрямую об этом
+4. Патчи Kelvaroq (96 штук в D:\6PORT\mirrors\kelvaroq\native\patches) — требуют ручного портирования, кодовые базы разошлись
+
+### Статус тейкдаунов: stellarr-studio/kelvaroq и trustno1-coder/VIctory-NVIDIA мертвы; зеркала склонированы в D:\6PORT\mirrors\
