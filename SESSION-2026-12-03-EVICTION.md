@@ -406,3 +406,10 @@ continuously 635->944MB in 9min, queue drains in waves (12k->8k oscillation), ca
 evicted=0 so far - flow comes without eviction events, meaning the old deadlock was the
 PINNING itself: textures no longer pinned-by-index are simply never blocking admission.
 The freeze is gone. Grind is slow (CPU 100%, committed 12GB) but moving.
+
+## 11:57 — CITY CONTENT RENDERS - first time in project history
+
+boot-44 11:52+: new-game cinematic PLAYING - ocean horizon then sky/sea with Russian subtitles
+("ДЕНЬГИ ПРЯМО СЕЙЧАС"), 493-709 draws, 2.7-3.1fps. City-path content never reached before.
+Queue large (16k) as cinematic camera pulls mass textures, but uploads flow 1220->1415MB -
+NO deadlock. The eviction+unpinning fix holds in the city burst.
