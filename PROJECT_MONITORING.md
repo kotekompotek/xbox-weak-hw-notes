@@ -1,5 +1,51 @@
 
+## 2026-12-04 — GOAL SESSION: 24+fps full-quality target; SAMPLED_EVICT discovery; TDR fix
+
+HARDWARE REALITY (physics of the target):
+- GTX 1050 2GB: 1.86 TFLOPS, 112GB/s, 2GB VRAM. Xbox Series S target hw: 4 TFLOPS, 10GB @224GB/s.
+- 1050 ~ half-Series-S compute, 1/5 memory. Series S runs game at ~30fps => theoretical ceiling
+  on 1050 ~15fps even with perfect software. 24+fps at FULL quality likely physically impossible
+  on this hardware; document progress toward it honestly. CPU emulation (i5-8300H 4c/8t) is a
+  second hard wall: xbox->pc translation. Menu fps 13-14 vs in-world 2-3 => scene+streaming cost.
+- Upload bandwidth measured ceiling: ~400MB/min sustained. Full-res texture cycling would need
+  multiples of that in steady state; mip-256 (~1/64 bytes) is what makes flow possible today.
+
+TRACKER LANDSCAPE 2026-12-04 (gtapcport.org):
+- XCL now REMOVED. Leonida Continued REMOVED. TuxBox blocked. Field consolidating.
+- Leaders: Foxhound (30fps cap driving on 4070S), Darner (26-30fps opening rooms on 5070+DLSS).
+- Closest hardware: PercyScarlett 2-3fps on RTX 2060 SUPER 8GB (we get 2-3fps on 1050 2GB -
+  proportionally much better per-GB).
+- VIctory-Hydra remains the weak-hardware-focused line. No maintainer replies on issue #36 yet.
+
+KEY DISCOVERY TODAY: VICTORY_SAMPLED_EVICT=1 ALREADY EXISTS in Hydra (descriptor.rs evictable_slots):
+eviction trusting actual shader-sampled marks instead of conservative index-slot pinning - exactly
+the fix proposed in my part-7/8. With VICTORY_SAMPLED_MARKS=1. boot-42 is testing it NOW.
+Also: TdrDelay=30 staged in registry (boot-40 death was DEVICE_HUNG at frame times >2s TDR) -
+needs reboot, user informed, still pending.
+
+boot-40 final: 75min uptime, prologue in-world, camera control + menu input PROVEN, 5011MB
+uploaded continuous flow, died TDR. boot-41 killed early to reboot into boot-42 with SAMPLED_EVICT.
+
+DAY RESULTS (boot-42..44):
+- boot-42 (SAMPLED_EVICT first test): eviction WORKED - pinned-index count 13248->0-3, copies
+  freed. Died 6min in: title-side segfault virtual-call-garbage-vtable (image+0x10823c) - same
+  probabilistic streaming-race class as boot-30, NOT eviction-caused (proven by boot-43 replica).
+- boot-43: exact replica SURVIVED, prologue in-world, LOCOMOTION CONFIRMED (strafe changed vista
+  to new content). Rotation check: world renders all directions, no holes. Killed for city test.
+- boot-44 CITY TEST: wizard passed manually (correct sequence documented). CITY CONTENT RENDERED
+  FIRST TIME - cinematic over water with subtitles, 493-709 draws. Streaming flowed through the
+  historical deadlock zone WITHOUT wedging (uploads 224->1588MB, queue oscillating 8-16k, no
+  freeze). The deadlock was the PINNING itself. Died at ~50min: TDR device-removed (nvlddmkm 153).
+- OPERATIONAL: padkeys.txt is APPEND-ONLY (vigemfeed reads by seek pos; `>` truncation kills
+  input silently - fix by appending until size exceeds stale cursor, NEVER restart feeder).
+- TDR FIX: TdrDelay=30 registry. GTX1050 driver restarted via Disable/Enable-PnpDevice at 12:1x
+  (Optimus laptop: display on Intel, so safe). boot-45 launched to test TDR-fix + warm cache.
+- Frame-cost truth: GPU 3D engine ~15% busy at 2.2fps in-world; CPU 100% all threads. The wall
+  is CPU-side emulation+streaming, not GPU. 24fps would need order-of-magnitude CPU emulation
+  speedup - documented honestly in upstream part-10 (comment 7409805501).
+
 ## 2026-12-03 evening — EVICTION BLIND SPOT + first BSOD + boot-29 isolation test LIVE
+ + first BSOD + boot-29 isolation test LIVE
 
 Session arc (see SESSION-2026-12-03-EVICTION.md for detail):
 1. boot-26: FIRST save-load in project history (ViGEm X button passed corrupt-save
