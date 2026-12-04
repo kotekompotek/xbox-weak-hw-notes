@@ -218,3 +218,11 @@ fires continuously we get the first-ever texture recycling on this card.
   2) relaunch boot-36 with PROVEN config: boot34.sh style = EDGE_MAX=256 + room100 + evict65 +
   pool can now RISE to 3072-4608 (commit headroom!) 3) boot-34 config reached WORLD - replicate
   then push further. boot scripts in D:\6PORT\bootNN.sh, keys: echo "A" >> /d/6PORT/padkeys.txt
+
+## 2026-12-04 post-reboot state (03:10 UTC)
+- GTA V Enhanced DELETED from C: (96.1GB, user-ordered) -> C: free 119.5GB
+- pagefile registry NOW: c:\pagefile.sys 53248 53248 fixed, D: pagefile REMOVED - REBOOT #2 PENDING
+- after reboot: commit limit = 8GB RAM + 52GB = 60GB
+- boot-36 PREPARED: exact boot-34 world-completing config (EDGE_MAX=256 room100 evict65) but
+  pool raised 1536->3072 (one variable change, enabled by commit headroom)
+- bringup36.sh starts feeder+boot+sampler in one shot
