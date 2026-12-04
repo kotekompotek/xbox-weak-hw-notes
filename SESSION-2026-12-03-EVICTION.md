@@ -295,3 +295,11 @@ INPUT CHAIN OPERATIONAL: vigemfeed (pid from boot-time single start) -> ViGEm x3
 Upstream published: part-8 smoking gun (comment 7405421831) — VICTORY_SAMPLED_MARKS proves 13251/13252 shader-index-pinned textures are NEVER actually sampled (936MB dead weight pinned). Eviction freed 0MB across every boot/trigger — three independent proofs of the pinning defect now published.
 
 NEXT TESTS: longer walk tests, animals/AI observation, whether prologue mission scripting advances (objectives), city path still needs upstream eviction fix or EDGE_MAX=128 experiment.
+
+## 08:25 update — menu navigation + fps behavior
+
+- Pause menu navigation CONFIRMED working: DPAD DOWN moves highlight Карта->Игра. A on Карта didn't visibly open map (possibly map texture streaming very slow, or presses consumed during menu-open transitions). START/B/DPAD all verified functional.
+- fps in pause menu: 11-14! vs 1.7-3 in-world — proof the engine itself is fast enough; the in-world cost is scene rendering + streaming churn on this card.
+- Queue draining: 16.7k -> 13.5k by 08:21. Uploads plateaued 5011MB (queue drain partly dedup/cancel).
+- KEY fps hypothesis: in-world fps should RISE as the streaming queue empties (decode/upload churn stops). Watch for it.
+- 08:26: final locomotion test — LS_UP fed for 100 seconds continuous. If walking works, the vista MUST change parallax visibly over ~200 frames of game time.
