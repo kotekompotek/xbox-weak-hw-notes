@@ -381,3 +381,16 @@ Upstream: part-10 published (7409805501) - SAMPLED_EVICT validation, eviction-in
 fps CPU-wall data (GPU 15%, CPU 100% in-world).
 Landscape: mass takedowns ongoing (21 projects), one arrest reported Dec 3. Hydra not named.
 All notes/configs banked locally + pushed to xbox-weak-hw-notes as always.
+
+## 11:35 — CRITICAL OPERATIONAL LESSON: padkeys.txt is APPEND-ONLY
+
+vigemfeed.c reads padkeys.txt by SEEK POSITION (pos), never truncates. Writing with `>` or
+Out-File (non-append) TRUNCATES the file; the feeder's cursor ends up beyond EOF and it never
+reads again (end > pos never true). Input dies silently while feeder process looks alive.
+XInput test: packet number frozen. boot-44 input died exactly this way at picker.
+FIX WITHOUT RESTART (feeder restart = ViGEm zombie disease): append noop/valid lines with `>>`
+until file size exceeds the stale cursor; feeder wakes up instantly (packet 181->183, picker passed).
+RULES: (1) NEVER write padkeys.txt with `>` — always `>>` append. (2) wizwatch.ps1 Out-File -Append
+is correct. (3) Lines without hold duration parse fine (default 0.25s) — wizwatch was innocent.
+
+boot-44 11:33: picker passed, new-game loading art up. City burst beginning.
