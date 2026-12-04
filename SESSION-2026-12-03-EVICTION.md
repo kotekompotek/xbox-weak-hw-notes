@@ -481,3 +481,10 @@ don't count) and 2874>2048 means paging still occurs, but reduced. Uploads flowi
 at min 29 thanks to warm cache vs 1588 at min 32 in boot-44). Queue oscillating - no deadlock.
 DECISIVE WINDOW NEXT 30MIN: boot-44 died ~min50, boot-40 ~min75. If boot-46 passes 75min in
 city grind, memory discipline is a TDR mitigation even without reboot. autodrive46 recording.
+
+## 13:30 — boot-46 ALIVE AT 47MIN: boot-44 died at 50. Card FLAT at 2871-2873 for 25min straight.
+
+VRAM_BUDGET_MB=1800 transformative stability: memory pressure constant, eviction cycling
+(1-3 copies/sweep observed). Uploads still flowing (1772MB). If survives to 13:57+ (boot-40's
+75min record), memory discipline = proven TDR mitigation. Even partial extension is publishable.
+NEXT-SESSION: read autodrive46.log/shots46 for outcome; if dead check exact death minute vs 50/75.
