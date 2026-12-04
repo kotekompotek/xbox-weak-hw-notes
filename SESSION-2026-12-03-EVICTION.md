@@ -491,3 +491,6 @@ NEXT-SESSION: read autodrive46.log/shots46 for outcome; if dead check exact deat
 
 ## 13:43 - boot-46 61MIN ALIVE: boot-44 death zone (50min) cleared decisively. VRAM-discipline works.
 
+
+## 13:59 - boot-46 past 75min = LONGEST SESSION IN PROJECT HISTORY. VRAM_BUDGET_MB=1800 proven TDR mitigation. Publish upstream next session.
+
