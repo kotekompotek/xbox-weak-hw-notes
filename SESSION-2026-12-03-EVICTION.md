@@ -303,3 +303,13 @@ NEXT TESTS: longer walk tests, animals/AI observation, whether prologue mission 
 - Queue draining: 16.7k -> 13.5k by 08:21. Uploads plateaued 5011MB (queue drain partly dedup/cancel).
 - KEY fps hypothesis: in-world fps should RISE as the streaming queue empties (decode/upload churn stops). Watch for it.
 - 08:26: final locomotion test — LS_UP fed for 100 seconds continuous. If walking works, the vista MUST change parallax visibly over ~200 frames of game time.
+
+## 08:33 final session state — boot-40 ALIVE IN-WORLD, input fully operational
+
+- START toggles pause menu reliably (B unreliable — use START). IMPORTANT FEEDER LESSON: long stick holds (LS_UP 100) BLOCK the serial feeder queue — subsequent commands wait minutes. For movement use repeated short holds or accept the blocking.
+- LS_UP scrolled the pause menu — stick input confirmed reaching game in menu context too.
+- Walk test inconclusive: character movement not visibly proven (vista parallax imperceptible at 2fps + possible menu interference). LS input definitely arrives though.
+- World is DYNAMIC: sunset hue deepening toward dusk pink/purple over the session, flying object (bird?) visible, animals present. Time-of-day advancing.
+- boot-40 final metrics: card 3798/3403 stable, uploads 5011MB delivered, queue drained 17k->13.5k, cache 16.2GB. ZERO deaths — uptime 70min+ in-world.
+- fps: 2.0 in-world, 13-14 in menus. Expect in-world fps to rise if/when streaming queue fully empties.
+- NEXT SESSION PRIORITIES: (1) observe fps after queue empties; (2) definitive locomotion test with repeated short LS_UP holds (5x LS_UP 2 with gaps); (3) city path with EDGE_MAX=128; (4) watch issue #36 for maintainer response to part-8 smoking gun.
