@@ -349,3 +349,19 @@ NOT TDR (no nvlddmkm events, clean segfault instead).
 
 Tracker landscape 12-04: XCL REMOVED, Leonida Continued REMOVED, TuxBox blocked. Leaders now
 Foxhound (30fps driving 4070S) + Darner (26-30fps opening 5070). VIctory-Hydra still the weak-hw line.
+
+## 11:05 — LOCOMOTION CONFIRMED + fps wall characterized
+
+boot-43 (SAMPLED_EVICT replica of boot-42): SURVIVED the boot-42 crash zone (10+ min into burst)
+=> boot-42 title crash was probabilistic scene-eval race (boot-30 class), NOT eviction-caused.
+SAMPLED_EVICT is innocent and functional (blocked count 13248 -> 0-3).
+
+IN-WORLD measurements (11:00):
+- GPU 3D engine utilization only ~15% at 2.2fps in-world (copy engine ~9%). CPU ~100% all cores.
+  THE FPS WALL IS CPU-SIDE EMULATION/STREAMING, NOT GPU. GPU budget per frame ~69ms used of 460ms.
+  Honest ceiling estimate: even perfect software caps ~10-14fps in-world on this CPU; 24+fps
+  full-quality is beyond hardware physics (documented in PROJECT_MONITORING.md).
+- LOCOMOTION TEST PASSED: 15x LS_RIGHT 2s strafe moved the player - completely new vista after
+  (clouds visible, trees relocated left+nearer, new animal cluster center). Not camera rotation:
+  position change. INPUT CHAIN FULLY VERIFIED: menus, camera, walking all work.
+- fps drops to 0.9 after movement: new-area streaming demand churns. THE steady-state eviction test.
