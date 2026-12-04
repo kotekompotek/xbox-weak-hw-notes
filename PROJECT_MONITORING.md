@@ -269,3 +269,11 @@ write-watch есть, но 38MB/кадр копируется. Либо движ
 - Наблюдение продолжается; НЕ считать артефактом пока не исключён переход
 - Измерения кадра в мире: prep 260-293мс (copies 96-101мс/20-21MB), fps 2.2-3.8; карта idle 81мс/кадр (16% busy)
 - copystat: 11 refreshes 8.1MB/кадр, write-watch 1.4MB checked ВСЕ unchanged — dirty-трекинг точный; 36 page faults/кадр; copyback CPU-bound не GPU-wait
+
+### 18:25 UTC — выводы цикла и эксперимент в очереди
+- boot-49 attempt 5 прожил 19.5мин, достиг туториала (L/R подсказки), ходьба+камера в динамике подтверждены
+- Белый вьюпорт 45с = fade-переход подгрузки, НЕ артефакт (само разрешилось, пиксели снова текут)
+- АРХИТЕКТУРА copyback раскрыта: compare хешей на GPU (CARD_COMPARE шейдер), readback только битмаски, fetch только differing pieces. 2.8MB/141мс — вероятно page faults (36/кадр!) и scatter-латентность PCIe
+- Пайплайны компилируются АСИНХРОННО с дропом при первом бинде — "dropped 699/748 draws" в fps-строке это КОМПИЛЯЦИЯ, а не стриминг! Частичная картинка = pipeline drops + mip-256
+- Подготовлен эксперимент: PIPELINE_WORKERS 2→4 (дефолт 5!) + VICTORY_LIBRARY_SHARDS=6 в boot49.sh — вступит при следующем автoрестарте, замер time-to-world
+- Фидер: git-bash nohup молча убивает; рабочий путь = persistent shell session. Верификация = STATE стика в холде, не packet deltas
