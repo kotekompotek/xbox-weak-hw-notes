@@ -413,3 +413,13 @@ boot-44 11:52+: new-game cinematic PLAYING - ocean horizon then sky/sea with Rus
 ("ДЕНЬГИ ПРЯМО СЕЙЧАС"), 493-709 draws, 2.7-3.1fps. City-path content never reached before.
 Queue large (16k) as cinematic camera pulls mass textures, but uploads flow 1220->1415MB -
 NO deadlock. The eviction+unpinning fix holds in the city burst.
+
+## 12:09 — boot-44 died at 12:04: TDR AGAIN (nvlddmkm 153 exact second, device removed fence 157237)
+
+City streamed 224->1588MB over 32min grind, cinematic progressing with subtitles, then GPU device
+lost. TdrDelay=30 in registry since boot-41 era but INACTIVE - no reboot since written.
+Every long session dies to TDR: boot-40 (75min), boot-44 (~50min).
+NEXT: attempt display-driver restart (pnputil) to activate TdrDelay WITHOUT full reboot
+(reboot kills the Devin session itself). If fails - user reboot required.
+CRITICAL DATA POINT: card reading hit 3811MB on a 2GB card = driver paging heavily to shared
+memory; paging stalls are the TDR trigger, not frame time (frames were 300-365ms << 2s).
