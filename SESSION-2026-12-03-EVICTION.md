@@ -472,3 +472,12 @@ OUTCOMES TO READ NEXT SESSION:
   -> huge operational lever, publish upstream immediately
 - If TDR death again: memory discipline insufficient -> reboot-only path confirmed
 - If streaming deadlock returns at 1800 budget: eviction can't cycle fast enough -> document
+
+## 13:12 — boot-46 ALIVE AT 29MIN: past boot-45 death point (25min), card capped lower
+
+VRAM_BUDGET_MB=1800 effect measured: card stable 2694-2874 vs boot-44/45's 3226-3811 - the cap
+pulls ~1GB of pressure out of the driver. Budget is soft (card still exceeds it - RTs/windows
+don't count) and 2874>2048 means paging still occurs, but reduced. Uploads flowing fast (1642MB
+at min 29 thanks to warm cache vs 1588 at min 32 in boot-44). Queue oscillating - no deadlock.
+DECISIVE WINDOW NEXT 30MIN: boot-44 died ~min50, boot-40 ~min75. If boot-46 passes 75min in
+city grind, memory discipline is a TDR mitigation even without reboot. autodrive46 recording.
