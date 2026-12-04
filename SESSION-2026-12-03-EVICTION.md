@@ -365,3 +365,19 @@ IN-WORLD measurements (11:00):
   (clouds visible, trees relocated left+nearer, new animal cluster center). Not camera rotation:
   position change. INPUT CHAIN FULLY VERIFIED: menus, camera, walking all work.
 - fps drops to 0.9 after movement: new-area streaming demand churns. THE steady-state eviction test.
+
+## 11:15 — boot-44 CITY TEST launched (the decisive experiment)
+
+boot-43 closed out: prologue rotation check passed (world renders all directions, green vegetation
+streaming in, no holes). Killed for the city test.
+
+boot-44 11:12 UTC: saves moved to D:\6PORT\saves-held (8 files) forcing NEW-GAME city path.
+Config = boot-43 exact (SAMPLED_EVICT+MARKS, EVICT_PERCENT=40, EDGE_MAX=256, default room).
+QUESTION: does working eviction break the city deadlock? Logic: city burst's pinned mass was
+mostly "streamed but not yet visible" textures = unpinned+evictable now.
+wizwatch restarted for wizard auto-pass. Manual fallback if it fails.
+
+Upstream: part-10 published (7409805501) - SAMPLED_EVICT validation, eviction-innocence proof,
+fps CPU-wall data (GPU 15%, CPU 100% in-world).
+Landscape: mass takedowns ongoing (21 projects), one arrest reported Dec 3. Hydra not named.
+All notes/configs banked locally + pushed to xbox-weak-hw-notes as always.
