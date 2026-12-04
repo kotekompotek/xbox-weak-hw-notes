@@ -257,3 +257,17 @@ fires continuously we get the first-ever texture recycling on this card.
   upstream fix is the only path. Watch: eviction MB/pass magnitudes in log, uploads progression
 - next decisions: if boot-40 deadlocks same way, remaining levers exhausted - all upstream.
   Session notes fully in this file. Monitor sample40.csv columns as before
+
+## SESSION END 2026-12-04 05:45 UTC - input zombie state, REBOOT NEEDED
+- ViGEmBus wedged in zombie state: slot0 pad frozen (packet stuck) after feeder restart 05:09.
+  Disable-PnpDevice HANGS even with all processes killed - driver-level wedge, known ViGEm
+  deprecation reason. ONLY REBOOT clears it reliably. Lesson: NEVER restart vigemfeed mid-session
+  - the original post-reboot feeder instance works, replacements can't register (bus wedges).
+  If feeder restart is unavoidable, expect a reboot requirement.
+- boot-40 (evict40) never got tested - stuck at account picker due to input loss. PENDING retest.
+- boot-39 achievements stand: prologue savanna loaded+rendered 2.9fps, save path viable with
+  EDGE_MAX. boot-36/38: 22+min in-world survival. All published (parts 5-7, latest 7402218324).
+- NEXT SESSION quickstart: 1) reboot clears pad zombie 2) start vigemfeed ONCE, never restart
+  3) boot-40.sh retest (evict40) OR wait for upstream response to part7 SLOT_EVICT_AGGRESSIVE
+  proposal - it's the real fix 4) account picker needs manual: echo "A" >> /d/6PORT/padkeys.txt
+  5) watch for maintainer replies to parts 5-7: gh api repos/ToLIManl/VIctory-Hydra/issues/36/comments
