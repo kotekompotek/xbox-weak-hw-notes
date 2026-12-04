@@ -323,3 +323,29 @@ Also note: queue re-grew 13.5k->15.5k before death (new streaming demand — pos
 
 boot-41 prepared: exact boot-40 replica (proven prologue-path config). bringup41.sh truncates padkeys.txt FIRST then starts feeder once then boot. Test goal: if TDR was the killer, boot-41 survives in-world indefinitely => long-session fps observation + locomotion tests become possible.
 THEN: city-path EDGE_MAX=128 experiment as boot-42.
+
+## 2026-12-04 10:20-10:45 UTC — SAMPLED_EVICT exists upstream; boot-42 crash analysis
+
+GOAL SESSION started: user set 24+fps full-quality target. Honest physics documented in PROJECT_MONITORING.md.
+
+KEY DISCOVERY: VICTORY_SAMPLED_EVICT=1 + VICTORY_SAMPLED_MARKS=1 already exist in Hydra v2.x
+(descriptor.rs evictable_slots, sampled.rs): eviction trusting real shader-sample marks over
+conservative index-pinning - exactly the fix proposed in parts 7/8. No need to wait for maintainers.
+Mechanism: shaders write slot-index marks in VRAM bitmask regardless of null state; evicted slots
+get re-queued when next marked (sampled::evicted -> sampled_again re-upload).
+
+boot-42 (boot-40 config minus room100 plus SAMPLED_EVICT+MARKS): eviction WORKED - blocked count
+dropped 13248->25, textures actually freed (18-24 copies in early passes). BUT died at 10:16:56
+in only ~6min: segfault IN THE TITLE ITSELF (access violation 0xc0000005). Dump parsed:
+fault at translated-image +0x10823c: `call qword ptr [rax]` after `mov rax,[rcx]` - virtual call
+on garbage object (non-null but invalid rcx). Same class as boot-30 scene-eval crash: title
+operating on assets whose backing is not valid. NOT obviously eviction-specific.
+Final log seconds: WARN "texture picked by index changed after upload with nothing to tell of it".
+
+boot-43 launched 10:47 as EXACT boot-42 replica: reproducibility test. If it crashes same way ->
+SAMPLED_EVICT implicated. If survives -> boot-42 was circumstantial (title fragility at fast streaming).
+NOTE: TdrDelay=30 STILL not active (machine never rebooted since registry write). boot-42 death was
+NOT TDR (no nvlddmkm events, clean segfault instead).
+
+Tracker landscape 12-04: XCL REMOVED, Leonida Continued REMOVED, TuxBox blocked. Leaders now
+Foxhound (30fps driving 4070S) + Darner (26-30fps opening 5070). VIctory-Hydra still the weak-hw line.
